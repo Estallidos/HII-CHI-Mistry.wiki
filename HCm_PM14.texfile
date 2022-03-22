@@ -8,7 +8,7 @@
 % v1.1 released 18th July 1994
 % v1.0 released 28th January 1994
 
-\documentclass[useAMS,usenatbib,usegraphicx]{mn2e}
+\documentclass[useAMS,usenatbib,usegraphicx]{PM14/mn2e}
 %\documentclass[useAMS,usenatbib,pdftex]{mn2e}
 %\usepackage[pdftex]{graphicx}
 \usepackage{xspace,amsmath}
@@ -503,12 +503,12 @@ stored on the 3MdB database (ref. HII\_CHIm) (\citealt{3mdb}, Morisset in prep.)
 \begin{minipage}{180mm}
 
 \centerline{
-\psfig{figure=N2O2_NO_OH8.3.eps,width=8cm,clip=}
-\psfig{figure=N2O2_NO_U2.5.eps,width=8cm,clip=}}
+\psfig{figure=PM14/N2O2_NO_OH8.3.eps,width=8cm,clip=}
+\psfig{figure=PM14/fN2O2_NO_U2.5.eps,width=8cm,clip=}}
 \vspace{0.5cm}
 \centerline{
-\psfig{figure=N2S2_NO_OH8.3.eps,width=8cm,clip=}
-\psfig{figure=N2S2_NO_U2.5.eps,width=8cm,clip=}}
+\psfig{figure=PM14/N2S2_NO_OH8.3.eps,width=8cm,clip=}
+\psfig{figure=PM14/N2S2_NO_U2.5.eps,width=8cm,clip=}}
 
 \caption[]{Relation between N/O and the N2O2 parameter in the upper row and the N2S2 parameter
 in the lower row for the sample of objects described in this work. Plots in the left column also show the
@@ -612,16 +612,16 @@ publicly available script called {\sc hii-chi-mistry}\footnote{In the web page
 %\setcounter{figure}{6}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=OH_comp_4363_all-grid.eps,width=7cm,clip=}
-\psfig{figure=NO_comp_4363_all-grid.eps,width=7cm,clip=}}
+\psfig{figure=PM14/OH_comp_4363_all-grid.eps,width=7cm,clip=}
+\psfig{figure=PM14/NO_comp_4363_all-grid.eps,width=7cm,clip=}}
 \vspace{0.5cm}
 \centerline{
-\psfig{figure=OH_comp_sinOII_all-grid.eps,width=7cm,clip=}
-\psfig{figure=NO_comp_sinOII_all-grid.eps,width=7cm,clip=}}
+\psfig{figure=PM14/OH_comp_sinOII_all-grid.eps,width=7cm,clip=}
+\psfig{figure=PM14/NO_comp_sinOII_all-grid.eps,width=7cm,clip=}}
 \vspace{0.5cm}
 \centerline{
-\psfig{figure=OH_comp_sin4363_all-grid.eps,width=7cm,clip=}
-\psfig{figure=NO_comp_sin4363_all-grid.eps,width=7cm,clip=}}
+\psfig{figure=PM14/OH_comp_sin4363_all-grid.eps,width=7cm,clip=}
+\psfig{figure=PM14/NO_comp_sin4363_all-grid.eps,width=7cm,clip=}}
 
 
 
@@ -640,8 +640,8 @@ The red solid line indicates in all plots the 1:1 relation.}
 %\setcounter{figure}{6}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=OH_logU_4363.eps,width=8cm,clip=}
-\psfig{figure=OH_NO_4363.eps,width=8cm,clip=}}
+\psfig{figure=PM14/OH_logU_4363.eps,width=8cm,clip=}
+\psfig{figure=PM14/OH_NO_4363.eps,width=8cm,clip=}}
 
 \caption[]{At left, relation between 12+log(O/H) and log $U$ for the sample
 of studied objects as derived using model-based values with the complete grid.
@@ -742,12 +742,12 @@ than any of the empirical calibrations of N2O2 or N2S2 found by \cite{PMC09}.
 %\setcounter{figure}{6}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=N2_OH_N1.0.eps,width=8cm,clip=}
-\psfig{figure=N2_OH_U2.5.eps,width=8cm,clip=}}
+\psfig{figure=PM14/N2_OH_N1.0.eps,width=8cm,clip=}
+\psfig{figure=PM14/N2_OH_U2.5.eps,width=8cm,clip=}}
 \vspace{0.5cm}
 \centerline{
-\psfig{figure=O3N2_OH_N1.0.eps,width=8cm,clip=}
-\psfig{figure=O3N2_OH_U2.5.eps,width=8cm,clip=}}
+\psfig{figure=PM14/O3N2_OH_N1.0.eps,width=8cm,clip=}
+\psfig{figure=PM14/O3N2_OH_U2.5.eps,width=8cm,clip=}}
 
 \caption[]{Relation between O/H and the N2 parameter in the upper row and with the O3N2 parameter
 in the lower row for the sample of objects described in this work. Plots at the left column also show the
@@ -762,8 +762,8 @@ the models have different values of N/O at a fixed log $U$ = -2.5.}
 %\setcounter{figure}{6}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=R23_OH_N1.0.eps,width=8cm,clip=}
-\psfig{figure=O2O3_OH_N1.0.eps,width=8cm,clip=}}
+\psfig{figure=PM14/R23_OH_N1.0.eps,width=8cm,clip=}
+\psfig{figure=PM14/O2O3_OH_N1.0.eps,width=8cm,clip=}}
 
 \caption[]{Relation between O/H and the R23 parameter at left and the O2O3 parameter
 at right for the sample of objects described in this work. Plots show the
@@ -777,11 +777,11 @@ results from models for different values of log $U$ and a fixed log(N/O) = -1.0.
 %\setcounter{figure}{6}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=OH_comp_sin4363_logU-grid.eps,width=7cm,clip=}
-\psfig{figure=OH_comp_sin4363-OII_logU-grid.eps,width=7cm,clip=}}
+\psfig{figure=PM14/OH_comp_sin4363_logU-grid.eps,width=7cm,clip=}
+\psfig{figure=PM14/OH_comp_sin4363-OII_logU-grid.eps,width=7cm,clip=}}
 \centerline{
-\psfig{figure=OH_comp_sin4363-OII-OIII_logU-grid.eps,width=7cm,clip=}
-\psfig{figure=OH_comp_NII_logU-grid.eps,width=7cm,clip=}}
+\psfig{figure=PM14/OH_comp_sin4363-OII-OIII_logU-grid.eps,width=7cm,clip=}
+\psfig{figure=PM14/OH_comp_NII_logU-grid.eps,width=7cm,clip=}}
 
 
 \caption[]{Comparison between the O/H derived from
@@ -800,8 +800,8 @@ only N2 with no N/O restriction.}
 %\setcounter{figure}{6}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=OH_comp_NII_logU-NO-grid.eps,width=7cm,clip=}
-\psfig{figure=OH_comp_OII-OIII_logU-NO-grid.eps,width=7cm,clip=}}
+\psfig{figure=PM14/OH_comp_NII_logU-NO-grid.eps,width=7cm,clip=}
+\psfig{figure=PM14/OH_comp_OII-OIII_logU-NO-grid.eps,width=7cm,clip=}}
 
 
 \caption[]{Comparison between O/H derived from the direct method and the
@@ -968,7 +968,7 @@ of O/H for the model-based values at 12+log(O/H) $<$ 8.0 of 0.26dex.
 \begin{figure*}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=m101_gradient.eps,width=10cm,clip=}}
+\psfig{figure=PM14/m101_gradient.eps,width=10cm,clip=}}
 
 
 \caption[]{Galactocentric distribution of 12+log(O/H) as a function of the effective radius for
@@ -988,7 +988,7 @@ the N2O2 parameter calibrated by \cite{KD02}.}
 \begin{figure*}
 \begin{minipage}{180mm}
 \centerline{
-\psfig{figure=m101_gradient_NO.eps,width=10cm,clip=}}
+\psfig{figure=PM14/m101_gradient_NO.eps,width=10cm,clip=}}
 
 
 \caption[]{Galactocentric distribution of log(N/O) as a function of the effective radius for
@@ -1145,8 +1145,8 @@ The manuscript also benefited from the constructive suggestions and
 comments from an anonymous referee.
 
 
-\bibliographystyle{mn2e}
-\bibliography{HII-CHI-mistry}
+\bibliographystyle{PM14/mn2e}
+\bibliography{PM14/HII-CHI-mistry}
 
 
 \end{document}
