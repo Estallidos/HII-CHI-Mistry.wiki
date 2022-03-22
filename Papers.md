@@ -56,7 +56,7 @@ ADS link: [source](https://ui.adsabs.harvard.edu/abs/2021MNRAS.505.4289P/abstrac
 
 Citation: [cite](https://ui.adsabs.harvard.edu/abs/2021MNRAS.505.4289P/exportcitation)
 
-PDF: [[read|Papers/PD21.pdf]]
+PDF: [[read|Papers/BP21.pdf]]
 
 Associated version: From [HCm_v5.2](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/HCm_v5.2) to latest one. Usage of HCm for Low-Ionization AGN.
 
@@ -79,7 +79,6 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2017MNRAS.467.1287P/exportcit
 PDF: [[read|Papers/PM17.pdf]]
 
 Associated version: From [HCm-UV_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/HCm-UV_v2.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in HII regions.
-
 
 ## Papers related to HCm-IR
 
