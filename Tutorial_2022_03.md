@@ -1,6 +1,6 @@
 Author: Enrique Pérez-Montero (Instituto de Astrofísica de Andalucía - CSIC. Apdo. 3004, 15080, granada, Spain)
 
-PDF: [[download|Tutorial/tutorial_202203]]
+PDF: [[download|Tutorial/tutorial_202203.pdf]]
 
 ## General description
 
@@ -24,9 +24,9 @@ In this tutorial I explain the features of the different versions of the code an
 
 - *HII-CHI-Mistry-Teff* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-teff)): It calculates the equivalent effective temperature (T$_{*}$) and log(U) using optical emission lines and O/H, as described in [Pérez-Montero et al. (2019b)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2019b). It can also be used to derive the fraction of escaping photons for objects with HeII λ4686AA as described in [Pérez-Montero et al. (2020)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2020).
 
-All versions of HCm have been writing in `Python` and should work for both versions 2 and 3. All can be downloaded from this [repository](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry) or the [webpage](http://www.iaa.es/ epm/HII- CHI-mistry.html) of HCm. In this document I describe features for the public versions of HCm 5.2 and equivalents for other versions, which require the `Python` library `NumPy. Each package contains the corresponding script (named with `.py` extension), an `ascii` file with instructions, an input text file example, different libraries containing the information from the models, and template files with information about constrained sub-grids used by the code in absence of certain emission lines. 
+All versions of HCm have been writing in `Python` and should work for both versions 2 and 3. All can be downloaded from this [repository](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry) or the [webpage](http://www.iaa.es/epm/HII-CHI-mistry.html) of HCm. In this document I describe features for the public versions of HCm 5.2 and equivalents for other versions, which require the `Python` library `NumPy`. Each package contains the corresponding script (named with `.py` extension), an `ascii` file with instructions, an input text file example, different libraries containing the information from the models, and template files with information about constrained sub-grids used by the code in absence of certain emission lines. 
 
-All files are included in a compressed `tar.gz` file, which can be uncompressed using from a terminal prompt the command:
+If downloaded from the [webpage](http://www.iaa.es/epm/HII-CHI-mistry.html), all files from a particular version are included in a compressed `tar.gz` file, which can be uncompressed using from a terminal prompt the command:
 ```bash
 tar xvfz HCm_v5.21.tar.gz
 ```
@@ -34,3 +34,19 @@ The above command will generate a folder named HCm_v5.21 with all files and fold
 ```bash
 tar xvfz HCm_v5.21.tar.gz -C /PATH-TO-DIRECTORY/
 ```
+
+If downloaded using `GitHub`, make sure you have installed on your computer [Subversion package](https://subversion.apache.org/packages.html). Open a terminal prompt and move to the desired folder with the command:
+```bash
+cd \PATH-TO-DIRECTORY
+```
+And then retrieved the desired version of the code by selecting its main folder (HCm-opt, HCm-uv, HCm-ir or HCm-teff) and the subversion:
+```bash
+Svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/truck/HCm-opt/HCm_v5.21
+```
+
+### How does the code work?
+
+All versions of HCm performs a bayesian-like approach to derive the chemical abundances, ionization parameter or effective temperature. In brief, fir a given property X, the final result is:
+
+<img src="https://render.githubusercontent.com/render/math?math={ X_{f} = frac{ sum_{i} X_{i}/\chi_{i} }{ \sum_{i} 1/chi_{i}  } }#gh-light-mode-only">
+<img src="https://render.githubusercontent.com/render/math?math={ X_{f} = frac{ sum_{i} X_{i}/\chi_{i} }{ \sum_{i} 1/chi_{i}  }  }#gh-dark-mode-only">
