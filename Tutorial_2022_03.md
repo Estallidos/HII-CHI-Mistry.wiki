@@ -49,4 +49,5 @@ Svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/truck/HCm-opt/HC
 All versions of HCm performs a bayesian-like approach to derive the chemical abundances, ionization parameter or effective temperature. In brief, fir a given property X, the final result is:
 
 <img src="https://render.githubusercontent.com/render/math?math={ X_{f} = \frac{ \sum_{i} X_{i}/\chi_{i} }{ \sum_{i} 1/chi_{i}  } }#gh-light-mode-only">
-<img src="https://render.githubusercontent.com/render/math?math={ X_{f} = \frac{ \sum_{i} X_{i}/\chi_{i} }{ \sum_{i} 1/chi_{i}  }  }#gh-dark-mode-only">
+
+<img src="https://render.githubusercontent.com/render/math?math={ \color{white} X_{f} = \frac{ \sum_{i} X_{i}/\chi_{i} }{ \sum_{i} 1/chi_{i}  }  }#gh-dark-mode-only">
