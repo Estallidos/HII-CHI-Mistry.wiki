@@ -37,7 +37,7 @@ tar xvfz HCm_v5.21.tar.gz -C /PATH-TO-DIRECTORY/
 
 If downloaded using `GitHub`, make sure you have installed on your computer [Subversion package](https://subversion.apache.org/packages.html). Open a terminal prompt and move to the desired folder with the command:
 ```bash
-cd \PATH-TO-DIRECTORY
+cd /PATH-TO-DIRECTORY
 ```
 And then retrieved the desired version of the code by selecting its main folder (HCm-opt, HCm-uv, HCm-ir or HCm-teff) and the subversion:
 ```bash
