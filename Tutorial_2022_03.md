@@ -41,7 +41,7 @@ cd /PATH-TO-DIRECTORY
 ```
 And then retrieved the desired version of the code by selecting its main folder (HCm-opt, HCm-uv, HCm-ir or HCm-teff) and the subversion:
 ```bash
-Svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/truck/HCm-opt/HCm_v5.21
+svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-opt/HCm_v5.21
 ```
 
 ### How does the code work?
@@ -65,3 +65,82 @@ The errors assigned to each result are calculated as the quadratic sum between t
 <img src="https://render.githubusercontent.com/render/math?math={ \large \left( \Delta X_{f} \right) ^{2} = \frac{ \sum_{i} \left( X_{f} - X_{i} \right)^{2}/\chi_{i} }{ \sum_{i} 1/\chi_{i}  } }#gh-light-mode-only">
 
 <img src="https://render.githubusercontent.com/render/math?math={ \color{white} \large \left( \Delta X_{f} \right) ^{2} = \frac{ \sum_{i} \left( X_{f} - X_{i} \right)^{2}/\chi_{i} }{ \sum_{i} 1/\chi_{i}  } }#gh-dark-mode-only">
+
+For those versions of the code aimed at the calculation of chemical abundances, the first iteration is used to provide an estimation for the abundance ion (N for HCm-opt and HCm-ir, or C for HCm-UV), relative to oxygen, as these are based on emission line ratios very low sensitive to log(U). This also has the advantage that the grid can be constrained in a second iteration, once N/O or C/O are fixed, to calculate both O/H and log(U) using N or Clines without any a-priori assumption for the relation between O and the respective secondary element,
+
+In the case of *HCm-Teff* this previous iteration is not performed, but the grid of models is interpolated to fix the value of O/H to the inout value in order to minimized the dependence of both T<sub>*</sub> and log(U) on the metallicity.
+
+## HCm in the optical
+
+### Running the program
+
+To run the HCm version 5.21 (analogous for other versions), we must typed in the terminal prompt:
+```bash
+python HCm_v5.2.py
+```
+a text describing the code will appear on the screen and it will ask for the input containing the observational information:
+```bash
+-------------------------------------------------
+This is HII-CHI-mistry v. 5.21
+ See Perez-Montero, E. (2014) and Perez-Montero et al. (2019, 2021) for details
+ Insert the name of your input text file with all or some of the following columns:
+
+[OII] 3727
+[NeIII] 3868
+[OIII] 4363
+[OIII] 4959 or [OIII] 5007
+[NII] 6584
+[SII] 6725 or [SII] 6717 and [SII]6731
+with their corresponding labels and errors in adjacent columns
+-------------------------------------------------
+
+Insert input file name: 
+```
+
+Alternative, the name of the inout file can be typed when the code is invoked, along with the desired number of iterations for the Monte-Carlo Simulation:
+```bash
+python HCm_v5.2.py input.txt 100
+```
+although the number of iterations may not be specied, and the code sets 25 by default.
+
+### The inout file
+
+The input file must be an `ascii` file, with as many rows as the number of objects or points for which we want to perform the calculation, plus a mandatory first row indicating the labels of each column. Each introduced column represents the identification for each row and the **reddening corrected relative to Hβ fluxes** with their corresponding errors. Prior to version 5.0, all columns must be introduced, with their corresponding errors in adjacent columns. IF information from a column is missing, this column value must be 0. From version 5.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. The labels for the emission line in this version are:
+
+- *ID*: To identify each row with a name.<sup>1<\sup>
+- *OII_3727* and *eOII_3727*: Emission line ratio [OII] λ3727AA/Hβ and its error. This is assumed to be the addition of [OII] λ3726AA/Hβ and [OII] λ3729AA/Hβ in resolved spectra.
+- *NeIII_3868* and *eNeIII_3727*: Emission line ratio [NeIII] λ3868AA/Hβ and its error.
+- *OIII_4959* and *eOIII_4959*: Emission line ratio [OIII] λ4959AA/Hβ and its error.
+- *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.<sup>2<\sup>
+- *NII_6584* and *eNII_6584*: Emission line ratio [NII] λ6584AA/Hβ and its error.
+- *SII_6717* and *eSII_6717*: Emission line ratio [SII] λ6717AA/Hβ and its error.
+- *SII_6731* and *eSII_6731*: Emission line ratio [SII] λ6731AA/Hβ and its error.<sup>3<\sup>
+
+<sup>1<\sup> If missing, the code will assign a number to each row.
+<sup>2<\sup> When only one of the two strong [OIII] lines is given, the code assumes the theoretical ratio between them into account.
+<sup>3<\sup> Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
+
+Any comments in the input file must be preceded by `#` and written at the beginning of the file.
+
+### Selecting the grid of models
+
+If the input file is correct, the code will ask for the grid of models to perform the calculation. The options are:
+```bash
+-------------------------------------------------
+Default SEDs
+------------
+(1) POPSTAR with Chabrier IMF, age = 1 Myr
+(2) BPASS v.2.1 a_IMF = 1.35, Mup = 300, age = 1Myr
+(3) AGN, double component,  a(UV) = -1.0
+
+Other SED
+---------
+(4) Different library
+-------------------------------------------------
+Choose SED of the models:
+```
+
+Options (1)-(3) load default libraries downloaded with the code. These grids have been calculated with code `CLOUDY v.17`([Ferland et al. 2017]()) assuming a central ionizing source and a plane-parallel geometry.
+
+- (1) This grid is described in [Pérez-Montero (2014)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-2014) and it has been calculated using `POPSTAR`([Mollá et al. 2009]()) cluster model atmospheres with instantaneous burst at an age od 1Myr, asumming [Chabrier (2003)]() initial mass function (IMF) and a constant electron density of 100 cm<sup>-3<sup>.
+
