@@ -22,7 +22,7 @@ In this tutorial I explain the features of the different versions of the code an
 
 - *HII-CHI-Mistry-IR* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-ir)): Described in [Fernández-Ontiveros et al. (2021)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#fernández-ontiveros-et-al-2021), it calculates O/H, N/O and log(U), using infrared emission lines from Brα λ4.05μm up to [NII] λ205μm.
 
-- *HII-CHI-Mistry-Teff* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-teff)): It calculates the equivalent effective temperature (T$_{*}$) and log(U) using optical emission lines and O/H, as described in [Pérez-Montero et al. (2019b)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2019b). It can also be used to derive the fraction of escaping photons for objects with HeII λ4686AA as described in [Pérez-Montero et al. (2020)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2020).
+- *HII-CHI-Mistry-Teff* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-teff)): It calculates the equivalent effective temperature (T<sub>*</sub>) and log(U) using optical emission lines and O/H, as described in [Pérez-Montero et al. (2019b)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2019b). It can also be used to derive the fraction of escaping photons for objects with HeII λ4686AA as described in [Pérez-Montero et al. (2020)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2020).
 
 All versions of HCm have been writing in `Python` and should work for both versions 2 and 3. All can be downloaded from this [repository](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry) or the [webpage](http://www.iaa.es/epm/HII-CHI-mistry.html) of HCm. In this document I describe features for the public versions of HCm 5.2 and equivalents for other versions, which require the `Python` library `NumPy`. Each package contains the corresponding script (named with `.py` extension), an `ascii` file with instructions, an input text file example, different libraries containing the information from the models, and template files with information about constrained sub-grids used by the code in absence of certain emission lines. 
 
@@ -46,8 +46,22 @@ Svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/truck/HCm-opt/HC
 
 ### How does the code work?
 
-All versions of HCm performs a bayesian-like approach to derive the chemical abundances, ionization parameter or effective temperature. In brief, fir a given property X, the final result is:
+All versions of HCm performs a bayesian-like approach to derive the chemical abundances, ionization parameter or effective temperature. In brief, for a given property X, the final result is:
 
 <img src="https://render.githubusercontent.com/render/math?math={ \large X_{f} = \frac{ \sum_{i} X_{i}/\chi_{i} }{ \sum_{i} 1/\chi_{i}  } }#gh-light-mode-only">
 
 <img src="https://render.githubusercontent.com/render/math?math={ \color{white} \large X_{f} = \frac{ \sum_{i} X_{i}/\chi_{i} }{ \sum_{i} 1/\chi_{i}  }  }#gh-dark-mode-only">
+
+where X<sub>f</sub> is the result, X<sub>I</sub> are the input values in ach one of the models of the grid, and χ are the weights assigned to each one of the models caulated as the quadratic difference between the observed and the predicted values for some specific emission line ratios:
+
+<img src="https://render.githubusercontent.com/render/math?math={ \large \chi^{2}_{i} = \sum_{j} \frac{ \left( O_{j} - T_{ji} \right)^{2}  }{  O_{j} }}#gh-light-mode-only">
+
+<img src="https://render.githubusercontent.com/render/math?math={ \color{white} \large \chi^{2}_{i} = \sum_{j} \frac{ \left( O_{j} - T_{ji} \right)^{2}  }{  O_{j} }  }#gh-dark-mode-only">
+
+being O<sub>j</sub> and T<sub>ji</sub> the observed and model-based values, respectively, for the considered emission-line dependent ratios. These are described in each one of the papers of the different versions of HCm (see [section](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers) for more details) as a function of the input emission lines.
+
+The errors assigned to each result are calculated as the quadratic sum between the dispersion off all the results obtained following a Monte-Carlo iteration through the nominal values perturbed with the nominal input observational errors, and the mean of all intrinsic uncertainties assigned to the bayesian process, calculated as:
+
+<img src="https://render.githubusercontent.com/render/math?math={ \large \left( \Delta X_{f} \right) ^{2} = \frac{ \sum_{i} \left( X_{f} - X_{i} \right)^{2}/\chi_{i} }{ \sum_{i} 1/\chi_{i}  } }#gh-light-mode-only">
+
+<img src="https://render.githubusercontent.com/render/math?math={ \color{white} \large \left( \Delta X_{f} \right) ^{2} = \frac{ \sum_{i} \left( X_{f} - X_{i} \right)^{2}/\chi_{i} }{ \sum_{i} 1/\chi_{i}  } }#gh-dark-mode-only">
