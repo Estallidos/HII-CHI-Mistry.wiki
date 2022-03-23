@@ -24,7 +24,7 @@ Associated version: Main [HII-CHI-Mistry](https://github.com/Borja-Perez-Diaz/HI
 
 ## Papers related to HCm-OPT
 
-### Pérez-Montero et al. (2019)
+### Pérez-Montero et al. (2019a)
 
 Title: A bayesian-like approach to derive chemical abundances in type-2 active galactic nuclei based on photoionization models
 
@@ -103,7 +103,7 @@ Associated version: From [HCm-IR_v1.1](https://github.com/Borja-Perez-Diaz/HII-C
 
 ## Papers related to HCm-Teff
 
-### Pérez-Montero et al. (2019)
+### Pérez-Montero et al. (2019b)
 
 Title: Revisiting the hardening of the stellar ionizing radiation in galaxy discs
 
