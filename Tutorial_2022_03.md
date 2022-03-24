@@ -118,9 +118,11 @@ The input file must be an `ascii` file, with as many rows as the number of objec
 
 Any comments in the input file must be preceded by `#` and written at the beginning of the file.
 
-<a name="myfootnote1">1</a>:: If missing, the code will assign a number to each row.
-<a name="myfootnote2">2</a>:: When only one of the two strong [OIII] lines is given, the code assumes the theoretical ratio between them into account.
-<a name="myfootnote3">3</a>:: Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
+<sup><a name="myfootnote1">1</a></sup>: If missing, the code will assign a number to each row.
+
+<sup><a name="myfootnote2">2</a></sup>: When only one of the two strong [OIII] lines is given, the code assumes the theoretical ratio between them into account.
+
+<sup><a name="myfootnote3">3</a></sup>: Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
 
 ### Selecting the grid of models
 
