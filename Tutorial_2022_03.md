@@ -103,24 +103,24 @@ python HCm_v5.2.py input.txt 100
 ```
 although the number of iterations may not be specied, and the code sets 25 by default.
 
-### The inout file
+### The input file
 
 The input file must be an `ascii` file, with as many rows as the number of objects or points for which we want to perform the calculation, plus a mandatory first row indicating the labels of each column. Each introduced column represents the identification for each row and the **reddening corrected relative to Hβ fluxes** with their corresponding errors. Prior to version 5.0, all columns must be introduced, with their corresponding errors in adjacent columns. IF information from a column is missing, this column value must be 0. From version 5.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. The labels for the emission line in this version are:
 
-- *ID*: To identify each row with a name.<sup>1<\sup>
+- *ID*: To identify each row with a name.[^1]
 - *OII_3727* and *eOII_3727*: Emission line ratio [OII] λ3727AA/Hβ and its error. This is assumed to be the addition of [OII] λ3726AA/Hβ and [OII] λ3729AA/Hβ in resolved spectra.
 - *NeIII_3868* and *eNeIII_3727*: Emission line ratio [NeIII] λ3868AA/Hβ and its error.
 - *OIII_4959* and *eOIII_4959*: Emission line ratio [OIII] λ4959AA/Hβ and its error.
-- *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.<sup>2<\sup>
+- *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.[^2]
 - *NII_6584* and *eNII_6584*: Emission line ratio [NII] λ6584AA/Hβ and its error.
 - *SII_6717* and *eSII_6717*: Emission line ratio [SII] λ6717AA/Hβ and its error.
-- *SII_6731* and *eSII_6731*: Emission line ratio [SII] λ6731AA/Hβ and its error.<sup>3<\sup>
-
-<sup>1<\sup> If missing, the code will assign a number to each row.
-<sup>2<\sup> When only one of the two strong [OIII] lines is given, the code assumes the theoretical ratio between them into account.
-<sup>3<\sup> Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
+- *SII_6731* and *eSII_6731*: Emission line ratio [SII] λ6731AA/Hβ and its error.[^3]
 
 Any comments in the input file must be preceded by `#` and written at the beginning of the file.
+
+[^1]: If missing, the code will assign a number to each row.
+[^2]: When only one of the two strong [OIII] lines is given, the code assumes the theoretical ratio between them into account.
+[^3]: Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
 
 ### Selecting the grid of models
 
@@ -142,5 +142,64 @@ Choose SED of the models:
 
 Options (1)-(3) load default libraries downloaded with the code. These grids have been calculated with code `CLOUDY v.17`([Ferland et al. 2017]()) assuming a central ionizing source and a plane-parallel geometry.
 
-- (1) This grid is described in [Pérez-Montero (2014)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-2014) and it has been calculated using `POPSTAR`([Mollá et al. 2009]()) cluster model atmospheres with instantaneous burst at an age od 1Myr, asumming [Chabrier (2003)]() initial mass function (IMF) and a constant electron density of 100 cm<sup>-3<sup>.
+- (1) This grid is described in [Pérez-Montero (2014)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-2014) and it has been calculated using `POPSTAR`([Mollá et al. 2009]()) cluster model atmospheres with instantaneous burst at an age f 1 Myr, assumming [Chabrier (2003)]() initial mass function (IMF) and a constant electron density of 100 cm<sup>-3</sup>.
+- (2) This grid is described in [Pérez-Montero et al. (2021)]() and it has been calculated with cluster model atmospheres from `BPASS v.2.1` ([Eldridge et al. 2017]()) assuming an instantaneous burst at an age of 1 Myr, an IMF with slope x=-1.35 with an upper mass of 300 solar masses and with binaries, and a constant electron density of 100 cm<sup>-3</sup>. This grid is advisable for the case of Extreme Emission Line Galaxies (EELGs).
+- (3) This grid is used to derived chemical abundances in the NLR of AGN and include 4 different grids described in [Pérez-Montero et al. (2019a)](). All models assume a doubled peak power law spectral energy distribution (SED) with a parameter α<sub>UV</sub> = - 1.0 and  an electron density of 500 cm<sup>-3</sup>. If selected, the code will ask for ask for two values: the value for α<sub>OX</sub> (either -0.8 or -1.2) and the value for criterion used to stop models (at an outer radius when the fraction of free electrons is either 98% or 2%). This selection is done via interactive progress:
+```bash
+-------------------------------------------------
+Choose SED of the models: 3
 
+Choose value for alpha(OX) in the AGN models: [1] -0.8 [2] -1.2:  1
+
+Choose stop criterion in the AGN models: [1] 2% free electrons [2] 98% free electrons:  1
+``
+- (4) From version version 5.2, the user can introduced his/her personal grid of models. Those grids must be stored in an `ascii` file in the folder "Libraries_opt", with the same format as the default libraries (although the code will automatically check the format of the loaded library and warn the user if some information is missing and which are those missing columns). Until version 5.21, the user should introduced the library sorted by O/H, N/O and U to perform the interpolation. This is no longer required. **IMPORTANT**: Do not delete default libraries since they are used to check format of any extra grid added to the folder.
+
+Default grids cover an input O/H value in the range [6.9, 9.1] in bins of 0.1 dex and N/O in the range [-2.0, 0.0] in bins of 0.125 dex. Regarding log(U), is covered with a resolution of 0.25 dex in the range [-4.0, -1.5] for options (1) and (2) and in the range of [-4.0, -0.5] for AGN grids. Although not mandatory, we suggest that grids introduced by the user (option (4)) present a constant resolution. 
+
+Once the grid of models has been selected, the code will ask for the use of interpolation between the grid of models:
+```bash
+Choose models: [0] No interpolated [1] Interpolated:
+```
+which will increase the resolution by a factor 10 (0.01 dex for O/H, 0.0125 for N/O, 0.025 for log(U)). If the user introduces a grid with variable step, it must present the same resolution as the default libraries.
+
+In a final step, the program will ask for the constraint laws that will be used to limit the grids. This is necessary when a limited set of emission lines is given and the models have to make assumptions on the relations between O/H and N/O (i.e. when N/O cannot be derived) or O/H and U (I.e. when no auroral line is given, so excitation is used to estimate metallicity). For AGN, as for the possible input lines there is a degeneracy of the O2O3 emission-line ratio (see [Pérez-Montero et al. (2019a)]() for discussion details), the code will ask for the preferred log(U) range selected for the calculations: between high-ionization (log(U) ≥ -2.5) or low-ionization (log(U) ≤ -2.5). The prompt terminal will show the options as:
+```bash
+Select a file with the constraints to be used to limit the grid of models when the measurement of a quantity is impossible without any relation.
+
+
+-------------------------------------------------
+Default constraints
+-------------------
+(1) Constraints for Star-Forming Galaxies
+(2) Constraints for Extreme Emission Line Galaxies
+(3) Constraints for AGNs (no restriction in the ionization parameter)
+(4) Constraints for high ionization AGNs (log(U) > -2.5)
+(5) Constraints for low ionization AGNs (log(U) < -2.5)
+
+Other constraints
+-----------------
+(6) Different constraint file
+-------------------------------------------------
+Choose constraint for the grids:
+``
+Notice that the user can also introduce a particular file showing her/his own constraint assumption. As in the case of personal grids, the format must similar to the default files and should be located in the folder "Constraints". The code will automatically check the format of the input file and warn the user if the format is incorrect or there are missing columns. **Important**: The code will use as a template for the format the default files, so these files must not be removed.
+
+![**Fig. 1**. At left, relation between total oxygen abundance and ionization parameter for the sample studied in [Pérez-Montero (2014)](). The solid red line encompasses the most probable combination of parameters occupied by the objects. At right, empirical relation between O/H and N/O with the region occupied by the grid of models in case of no available observational information to constrain N/O.](Tutorial/fig1.png)
+
+After this process, the program will summarise the different grids that are going to be used and the number of models for each grid:
+```bash
+-------------------------------------------------
+Summary of the models
+---------------------
+Libraries generated with the constraint file: template_OH.dat. The following grids are going to be used:
+- Full library (Grid#1): C17_AGN_alpha08_efrac02_CNfix.dat
+       Total number of models: 5865
+- Library constrained by 12+log(O/H) - log(U) relation (Grid#2): C17_AGN_alpha08_efrac02_CNfix_OH_U_constrained.dat
+       Total number of models: 1208
+- Library constrained by 12+log(O/H) - log(U) - log(N/O) relation (Grid#3): C17_AGN_alpha08_efrac02_CNfix_OH_U_NO_constrained.dat
+       Total number of models: 289
+-------------------------------------------------
+```
+
+### Results
