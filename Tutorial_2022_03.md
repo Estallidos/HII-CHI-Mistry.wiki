@@ -107,20 +107,20 @@ although the number of iterations may not be specied, and the code sets 25 by de
 
 The input file must be an `ascii` file, with as many rows as the number of objects or points for which we want to perform the calculation, plus a mandatory first row indicating the labels of each column. Each introduced column represents the identification for each row and the **reddening corrected relative to Hβ fluxes** with their corresponding errors. Prior to version 5.0, all columns must be introduced, with their corresponding errors in adjacent columns. IF information from a column is missing, this column value must be 0. From version 5.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. The labels for the emission line in this version are:
 
-- *ID*: To identify each row with a name.[^1]
+- *ID*: To identify each row with a name.<sup>[1](#myfootnote1)</sup>
 - *OII_3727* and *eOII_3727*: Emission line ratio [OII] λ3727AA/Hβ and its error. This is assumed to be the addition of [OII] λ3726AA/Hβ and [OII] λ3729AA/Hβ in resolved spectra.
 - *NeIII_3868* and *eNeIII_3727*: Emission line ratio [NeIII] λ3868AA/Hβ and its error.
 - *OIII_4959* and *eOIII_4959*: Emission line ratio [OIII] λ4959AA/Hβ and its error.
-- *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.[^2]
+- *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.<sup>[2](#myfootnote2)</sup>
 - *NII_6584* and *eNII_6584*: Emission line ratio [NII] λ6584AA/Hβ and its error.
 - *SII_6717* and *eSII_6717*: Emission line ratio [SII] λ6717AA/Hβ and its error.
-- *SII_6731* and *eSII_6731*: Emission line ratio [SII] λ6731AA/Hβ and its error.[^3]
+- *SII_6731* and *eSII_6731*: Emission line ratio [SII] λ6731AA/Hβ and its error.<sup>[3](#myfootnote1)</sup>
 
 Any comments in the input file must be preceded by `#` and written at the beginning of the file.
 
-[^1]: If missing, the code will assign a number to each row.
-[^2]: When only one of the two strong [OIII] lines is given, the code assumes the theoretical ratio between them into account.
-[^3]: Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
+<a name="myfootnote1">1</a>:: If missing, the code will assign a number to each row.
+<a name="myfootnote2">2</a>:: When only one of the two strong [OIII] lines is given, the code assumes the theoretical ratio between them into account.
+<a name="myfootnote3">3</a>:: Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
 
 ### Selecting the grid of models
 
