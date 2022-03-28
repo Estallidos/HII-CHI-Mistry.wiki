@@ -76,7 +76,7 @@ In the case of *HCm-Teff* this previous iteration is not performed, but the grid
 
 To run the HCm version 5.21 (analogous for other versions), we must typed in the terminal prompt:
 ```bash
-python HCm_v5.2.py
+python HCm_v5.21.py
 ```
 a text describing the code will appear on the screen and it will ask for the input containing the observational information:
 ```
@@ -99,13 +99,13 @@ Insert input file name:
 
 Alternative, the name of the inout file can be typed when the code is invoked, along with the desired number of iterations for the Monte-Carlo Simulation:
 ```bash
-python HCm_v5.2.py input.txt 100
+python HCm_v5.21.py input.txt 100
 ```
 although the number of iterations may not be specied, and the code sets 25 by default.
 
 ### The input file
 
-The input file must be an `ascii` file, with as many rows as the number of objects or points for which we want to perform the calculation, plus a mandatory first row indicating the labels of each column. Each introduced column represents the identification for each row and the **reddening corrected relative to Hβ fluxes** with their corresponding errors. Prior to version 5.0, all columns must be introduced, with their corresponding errors in adjacent columns. IF information from a column is missing, this column value must be 0. From version 5.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. The labels for the emission line in this version are:
+The input file must be an `ascii` file, with as many rows as the number of objects or points for which we want to perform the calculation, plus a mandatory first row indicating the labels of each column. Each introduced column represents the identification for each row and the **reddening corrected relative to Hβ fluxes** with their corresponding errors. Prior to version 5.0, all columns must be introduced, with their corresponding errors in adjacent columns. If information from a column is missing, this column value must be 0. From version 5.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. The labels for the emission line in this version are:
 
 - *ID*: To identify each row with a name.<sup>[1](#myfootnote1)</sup>
 - *OII_3727* and *eOII_3727*: Emission line ratio [OII] λ3727AA/Hβ and its error. This is assumed to be the addition of [OII] λ3726AA/Hβ and [OII] λ3729AA/Hβ in resolved spectra.
@@ -114,7 +114,7 @@ The input file must be an `ascii` file, with as many rows as the number of objec
 - *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.<sup>[2](#myfootnote2)</sup>
 - *NII_6584* and *eNII_6584*: Emission line ratio [NII] λ6584AA/Hβ and its error.
 - *SII_6717* and *eSII_6717*: Emission line ratio [SII] λ6717AA/Hβ and its error.
-- *SII_6731* and *eSII_6731*: Emission line ratio [SII] λ6731AA/Hβ and its error.<sup>[3](#myfootnote1)</sup>
+- *SII_6731* and *eSII_6731*: Emission line ratio [SII] λ6731AA/Hβ and its error.<sup>[3](#myfootnote3)</sup>
 
 Any comments in the input file must be preceded by `#` and written at the beginning of the file.
 
@@ -155,7 +155,7 @@ Choose value for alpha(OX) in the AGN models: [1] -0.8 [2] -1.2:  1
 
 Choose stop criterion in the AGN models: [1] 2% free electrons [2] 98% free electrons:  1
 ```
-- (4) From version version 5.2, the user can introduced his/her personal grid of models. Those grids must be stored in an `ascii` file in the folder "Libraries_opt", with the same format as the default libraries (although the code will automatically check the format of the loaded library and warn the user if some information is missing and which are those missing columns). Until version 5.21, the user should introduced the library sorted by O/H, N/O and U to perform the interpolation. This is no longer required. **IMPORTANT**: Do not delete default libraries since they are used to check format of any extra grid added to the folder.
+- (4) From version 5.2, the user can introduced his/her personal grid of models. Those grids must be stored in an `ascii` file in the folder "Libraries_opt", with the same format as the default libraries (although the code will automatically check the format of the loaded library and warn the user if some information is missing and which are those missing columns). Until version 5.21, the user should introduced the library sorted by O/H, N/O and U to perform the interpolation. This is no longer required. **IMPORTANT**: Do not delete default libraries since they are used to check format of any extra grid added to the folder.
 
 Default grids cover an input O/H value in the range [6.9, 9.1] in bins of 0.1 dex and N/O in the range [-2.0, 0.0] in bins of 0.125 dex. Regarding log(U), is covered with a resolution of 0.25 dex in the range [-4.0, -1.5] for options (1) and (2) and in the range of [-4.0, -0.5] for AGN grids. Although not mandatory, we suggest that grids introduced by the user (option (4)) present a constant resolution. 
 
@@ -163,9 +163,9 @@ Once the grid of models has been selected, the code will ask for the use of inte
 ```
 Choose models: [0] No interpolated [1] Interpolated:
 ```
-which will increase the resolution by a factor 10 (0.01 dex for O/H, 0.0125 for N/O, 0.025 for log(U)). If the user introduces a grid with variable step, it must present the same resolution as the default libraries.
+which will increase the resolution by a factor 10 (0.01 dex for O/H, 0.0125 for N/O, 0.025 for log(U)). If the user introduces a grid, it must present the same resolution as the default libraries in order to use this option.
 
-In a final step, the program will ask for the constraint laws that will be used to limit the grids. This is necessary when a limited set of emission lines is given and the models have to make assumptions on the relations between O/H and N/O (i.e. when N/O cannot be derived) or O/H and U (I.e. when no auroral line is given, so excitation is used to estimate metallicity). For AGN, as for the possible input lines there is a degeneracy of the O2O3 emission-line ratio (see [Pérez-Montero et al. (2019a)]() for discussion details), the code will ask for the preferred log(U) range selected for the calculations: between high-ionization (log(U) ≥ -2.5) or low-ionization (log(U) ≤ -2.5). The prompt terminal will show the options as:
+In a final step, the program will ask for the constraint laws that will be used to limit the grids. This is necessary when a limited set of emission lines is given and the models have to make assumptions on the relations between O/H and N/O (i.e. when N/O cannot be derived) or O/H and U (i.e. when no auroral line is given, so excitation is used to estimate metallicity). For AGN, as for the possible input lines there is a degeneracy of the O2O3 emission-line ratio (see [Pérez-Montero et al. (2019a)]() for discussion details), the code will ask for the preferred log(U) range selected for the calculations: between high-ionization (log(U) ≥ -2.5) or low-ionization (log(U) ≤ -2.5). The prompt terminal will show the options as:
 ```
 Select a file with the constraints to be used to limit the grid of models when the measurement of a quantity is impossible without any relation.
 
@@ -220,7 +220,7 @@ Calculating...
 ```
 At the end, it will create another `ascii` file with all results named in the same way as the input file (removing its extension) and adding "_hcm-output.dat". The first column lists the identification for each row. If this has been not been specified in the input file, a number is assigned. The next columns of this file contain the emission-line fluxes used as input, with their corresponding errors.
 
-The next column is an index that indicates if the whole grid of models has been used or, in contrast, a constrained grid has been used instead. This depends mainly in each row on the introduced emission-lines, as a limited observational set implies additional assumptions to calculate ionic abundances but, as described above, these constraints can be chosen as a function of the models or instead the user can use his/her own.
+The next column is an index that indicates if the whole grid of models has been used or, in contrast, a constrained grid has been used instead. This depends mainly in each row on the introduced emission lines, as a limited observational set implies additional assumptions to calculate ionic abundances but, as described above, these constraints can be chosen as a function of the models or instead the user can use his/her own.
 
 - An index 1 indicates that the whole grid of models has been used. This is done when a estimation of the electron temperature, similarly as in the direct method (see for instance [Pérez-Montero 2017]()), can be made because both auroral and nebular [OIII] emission lines are present. IF [OIII] λ4363AA is not given, what is a common situation in faint or metal-rich nebulae ([Pérez-Montero & Díaz 2005]()), additional assumptions should be made.
 - An index 2 represents the case when electron temperature cannot be estimated and the code assumes an empirical law between O/H and log(U) (see Fig. 1). This relation assumes that metal-poor objects present in average higher excitation and, on the contrary, metal-rich objects have lower excitation. This is the same assumption assumption behind the use of many high- to low-excitation emission-line flux ratios (e.g. O3O2, O3N2) to derive chemical abundances.
@@ -229,7 +229,7 @@ The next column is an index that indicates if the whole grid of models has been 
 The final six columns of the output file give the results for O/H, N/O and log(U) with their corresponding errors. If no solution is found, O/H and U are denoted by 0 and N/O is denoted by -10.
 
 **Tab. 1**. Mean offsets and standard deviation of the residuals of the resulting properties of the resulting properties derived by HCm when `POPSTAR` model for emission lines are used as input as a function of the used emission-line ratios. [OIII]<sub>a</sub> stands for the auroral line at λ4363AA and [OIII]<sub>n</sub> for the nebular lines at λ4959AA and λ5007AA.
-| Used lines | Grid | ∆<sub>O/H</sub> | σ<sub>O/H</sub> | ∆<sub>N/O</sub> | σ<sub>N/O</sub> | ∆<sub>U</sub> | σ<sub>U/sub> |
+| Used lines | Grid | ∆<sub>O/H</sub> | σ<sub>O/H</sub> | ∆<sub>N/O</sub> | σ<sub>N/O</sub> | ∆<sub>U</sub> | σ<sub>U</sub> |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | All lines | 1 | +0.03 | 0.09 | -0.07 | 0.08 | +0.06 | 0.15 |
 | [OIII]<sub>a</sub>, [OIII]<sub>n</sub>, [NII], [SII] | 1 | +0.02 | 0.09 | -0.01 | 0.07 | +0.06 | 0.15 |
@@ -242,3 +242,156 @@ The final six columns of the output file give the results for O/H, N/O and log(U
 | [OII], [OIII]<sub>n</sub> | 3 | +0.00 | 0.01 |  |  | +0.00 | 0.02 |
 | [OII], [NeIII] | 3 | -0.01 | 0.02 |  |  | -0.01 | 0.03 |
 
+The results and consistency for the abundances derived from HCm both for star-forming objects and for NLR of AGN are well discussed in their corresponding papers (see more details [here]()). Nevertheless, in Tab. 1 I provide a list of the mean offsets and the standard deviation of the residuals of the resulting O/H, N/O and log(U) as compared with the input values from the models as a function of the used emission lines. These values illustrate how the code can recover the abundances from the values using only the emission lines as input, but cannot taken as true uncertainties.
+
+## HII-CHI-Mistry ultraviolet
+
+The HII-CHI-Mistry-UV code (hereafter HCm-UV) is similar to the version in the optical but using a different set of emission lines in the ultraviolet regime and estimating in a first iteration C/O instead of N/O. It also admits two emission lines in the optical in order to provide an estimate of the abundance based on an emission-line ratio sensitive to the electron temperature (e.g. [OIII] λ5007AA/OIII] λ1665AA), although this can imply a larger inaccuracy due to reddening uncertainties. The code is described in [Pérez-Montero & Amorín (2017)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero--amor%C3%ADn-2017).
+
+### Running the program
+
+Similar to the version in the optical, it can be executed from the terminal prompt with python and allows either just calling the script:
+```bash
+python HCm-UV_v4.21.py
+```
+```
+-------------------------------------------------
+ This is HII-CHI-mistry for UV version 4.21
+ See Perez-Montero, & Amorin (2017) for details
+ Insert the name of your input text file with some or all of the following columns:
+Lya 1216
+CIV 1549
+HeII 1640
+OIII 1665
+CIII 1909
+Hb 4861
+OIII 5007
+in arbitrary units and reddening corrected. Each column must be given with labels and followed by its corresponding flux error.
+-------------------------------------------------
+
+Insert input file name:
+```
+Or by premising the name of the input file and the number of iterations for the Monte Carlo simulations:
+```bash
+Python HCm-UV_v4.21 input.txt 100
+```
+
+### The input file
+
+The input file is an `ascii` file whose first row must be the labels of the used columns, including:
+
+- *ID*: To identify each row with a name.<sup>[1](#myfootnote1)</sup>
+- *Lya_1216* and *eLya_1216*: Emission line Lyα λ1665AA and its error.
+- *CIV_1549* and  *eCIV_1549*: Emission line CIV] λ1549AA and its error.
+- *HeII_1640* and *eHeII_1640*: Emission line HeII λ1640AA and its error.
+- *OIII_1665* and *eOIII_1665*: Emission line OIII] λ1665AA and its error.<sup>[4](#myfootnote4)</sup>
+- *CIII_1909* and *eCIII_1909*: Emission line CIII] λ1909AA and its error.<sup>[5](#myfootnote5)</sup>
+- *Hb_4861* and *eHb_4861*: Emission line Hβ λ4861AA and its error.
+- *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.
+
+All emission lines can be introduced in arbritary units, but must be the same for all of them. They must also be **reddening corrected**. Prior to version 4.0, all columns must be introduced, with their corresponding errors in adjacent columns. If information from a column is missing, this column value must be 0. From version 4.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. Any comments in the input file must be preceded by `#` and written at the beginning of the file.
+
+<sup><a name="myfootnote4">4</a></sup> This includes all lines of the OIII] multiplet between 1660AA and 1666AA.
+
+<sup><a name="myfootnote5">5</a></sup> This includes all lines of the CIII] multiplet.
+
+### Selecting the grid of models
+
+If the input file is correct, the code will ask for the grids of models to perform the calculation. The options are:
+```
+-------------------------------------------------
+Default SEDs
+------------
+(1) POPSTAR with Chabrier IMF, age = 1 Myr
+(2) BPASS v.2.1 a_IMF = 1.35, Mup = 300, age = 1Myr
+
+Other SED
+---------
+(3) Different library
+-------------------------------------------------
+Choose SED of the models:
+```
+
+Options (1) and (2) load default libraries downloaded with the code<sup>[6](#myfootnote6)</sup>. These libraries are the same ones used by the optical version, i.e., models calculated with `POPSTAR` ([Mollá et al. 2009]()) or `BPASS v.2.1` ([Eldridge et al. 2017]()). Option (3), available from version 4.2, allows the user to load his/her personal grid of models.  Those grids must be stored in an `ascii` file in the folder "Libraries_uv", with the proper format (i.e. the same one as the default libraries). The code will automatically check the format of the loaded file and warn the user if some information is missing and the columns required to fix the file). From version 4.21, it is no longer necessary to sort the grid of models by O/H, C/O and U, since this task is automatically performed by the code.
+
+Default grids cover the range of [6.9, 9.1] for O/H in bins of 0.1 dex, the range [-1.4, 0.6] for C/O in bins of 0.125 dex and the range [-4.0, -1.75] for log(U) in bins of 0.25 dex. Although not mandatory, we suggest that grids introduced by the user (option (3)) present a constant resolution.
+
+Once the grid of models has been selected, the code will ask for the use of interpolation between the grid of models:
+```
+Choose models: [0] No interpolated [1] Interpolated:
+```
+increasing the resolution by a factor of 10. This option can only be applied to a grid of models introduced by the user with the same steps as default libraries.
+
+Finally, the program will ask for the constraint laws which will be used to limit the grids. This is necessary when a limited set of emission lines is given, so the models have to make assumptions on the relations between C/O and O/H (i.e when C/O cannot be directly derived) or O/H and U. The user can either select or load any file (providing the file is located in the folder "Constraints" and has the correct format). The options are:
+```
+Select a file with the constraint laws to be used to limit the grid of models when the measurement of a quantity is impossible without any relation.
+
+
+-------------------------------------------------
+Default constraints
+-------------------
+(1) Constraints for Star-Forming Galaxies
+(2) Constraints for Extreme Emission Line Galaxies
+
+Other constraints
+-----------------
+(3) Different constraint file
+-------------------------------------------------
+Choose constraint for the grids:
+```
+
+After this process, the program will summarise the different grids that are going to be used and the number of models for each grid:
+```
+-------------------------------------------------
+Summary of the models
+---------------------
+Libraries generated with the constraint file: template_OH.dat. The following grids are going to be used:
+- Full library (Grid#1): C17_POPSTAR_1myr.dat
+       Total number of models: 4301
+- Library constrained by 12+log(O/H) - log(U) relation (Grid#2): C17_POPSTAR_1myr_OH_U_constrained.dat
+       Total number of models: 1208
+- Library constrained by 12+log(O/H) - log(U) - log(C/O) relation (Grid#3): C17_POPSTAR_1myr_OH_U_CO_constrained.dat
+       Total number of models: 268
+-------------------------------------------------
+```
+
+<sup><a name="myfootnote6">6</a></sup> Models for AGN will be included and described in forthcoming papers.
+
+### Results
+
+The code will show on the prompt terminal the results for the calculations for each one of the rows in the input file, as well as the ratio of completeness:
+```
+Calculating...
+
+
+----------------------------------------------------------------
+(%)   ID    Grid  12+log(O/H)  log(C/O)    log(U)
+----------------------------------------------------------------
+0.0 % 1 3  0.0 0.0  -10.0 0.0  0.0 0.0
+0.0 % 2 3  6.92 0.0  -10.0 0.0  -2.4 0.03
+0.1 % 3 1  6.96 0.01  -0.55 0.3  -3.5 0.01
+0.1 % 4 1  6.94 0.01  -0.61 0.32  -3.34 0.02
+0.1 % 5 1  6.93 0.01  -0.64 0.34  -3.15 0.03
+```
+
+As in the optical version, the program will create another `ascii` file with all results named in the same way as the input file adding "_hcm-uv-output.dat". The first column shows the identification for each row while the following columns will show the emission-line fluxes and their fluxes introduced as input. The next column is an index that indicates if the whole grid of models has been used or, in contrast, a constrained was used. As in the optical version, this depends mainly in each row on the introduced emission line:
+
+- An index 1 indicates that the whole grid of models has been used. This is only possible when OIII] λ1665AA and [OIII] λ5007AA are given, so the electron temperature can be estimated.
+- An index 2 denotes a constrained grid with an implicit relation between O/H and log(U) as shown in Fig. 1.
+- Ab index 3 denotes a grid constrained assuming a relation between C/O and O/H, similar to that shown in Fig. 1. For N/O and O/H, but considering a fixed C/N to the solar ratio. This is used when C/O cannot be calculated by means of the emission line ratio C3O3, depending on CIII] λ1909AA and OIII] λ1665AA, but an estimate for both O/H and log(U) can be given using C lines. In any case, as mentioned above, this relation can be changed by the user in the folder "Constraints". Another relation available is that derived by [Pérez-Montero et al. (2021)]() for EELGs.
+
+The six final columns give the results for O/H, C/O and log(U) with their corresponding uncertainties. As in the case for the optical, if no solution can be found for O/H and log(U) it is denoted as 0 in the file, and -10 for C/0.
+
+**Tab. 2.** Mean offsets and standard deviation of the residuals of the resulting properties derived by HCm-UV when the model from `POPSTAR` is used as input as a function of the used emission-line ratios.
+| Used lines | Grid | ∆<sub>O/H</sub> | σ<sub>O/H</sub> | ∆<sub>C/O</sub> | σ<sub>C/O</sub> | ∆<sub>U</sub> | σ<sub>U</sub> |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| All lines | 1 | +0.02 | 0.28 | -0.05 | 0.08 | +0.04 | 0.25 |
+| Lyα, CIV], HeII, OIII], CIII] | 2 | +0.02 | 0.27 | -0.06 | 0.19 | +0.05 | 0.10 |
+| CIV], HeII, OIII], CIII] | 2 | +0.10 | 0.30 | -0.14 | 0.13 | -0.11 | 0.20 |
+| Lyα, CIV], HeII, CIII] | 3 | +0.00 | 0.02 |  |  | +0.00 | 0.01 |
+| CIV], HeII, CIII] | 3 | -0.01 | 0.03 |  | | +0.00 | 0.02 |
+
+In Tab. 2 I list the mean offsets and the standard deviation of the residuals when we use as input for the code the same predictions from the models of the grid, as a function of the different combination of emission lines that lead to a solution.
+
+
+ 
