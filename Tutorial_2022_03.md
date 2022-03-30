@@ -2,9 +2,9 @@ Author: Enrique Pérez-Montero (Instituto de Astrofísica de Andalucía - CSIC. 
 
 PDF: [[download|Tutorial/tutorial_202203.pdf]]
 
-## General description
+# General description
 
-### What is HII-CHI-Mistry and where can it be found?
+## What is HII-CHI-Mistry and where can it be found?
 
 Ionised gaseous nebulae are ubiquitous objects in the Universe that provide information about the galaxies where they are located by means of their bright emission lines. Among the different properties that we can derive from them are the relative chemical abundances of the observed ions, the excitation of the gas or the effective hardening of the ionising source. HII-CHI-Mistry (hereinafter, HCm) is a collection of `Python` scripts that help to analyse the observational the observational information from several bright emission lines observed in the ultraviolet, optical or infrared ranges of the spectrum, comparing them with predictions from large grids of photoionization models and providing estimates with their errors for some derived properties, adapting the accuracy of the solutions to the used input lines and their uncertainties.
 
@@ -42,9 +42,17 @@ cd /PATH-TO-DIRECTORY
 And then retrieved the desired version of the code by selecting its main folder (HCm-opt, HCm-uv, HCm-ir or HCm-teff) and the subversion:
 ```bash
 svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-opt/HCm_v5.21
+``````bash
+svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-uv/HCm-UV_v4.21
+```
+```bash
+svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-ir/HCm-IR_v3.0
+```
+```bash
+svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-teff/HCm-Teff_v5.1
 ```
 
-### How does the code work?
+## How does the code work?
 
 All versions of HCm performs a bayesian-like approach to derive the chemical abundances, ionization parameter or effective temperature. In brief, for a given property X, the final result is:
 
@@ -70,9 +78,9 @@ For those versions of the code aimed at the calculation of chemical abundances, 
 
 In the case of *HCm-Teff* this previous iteration is not performed, but the grid of models is interpolated to fix the value of O/H to the inout value in order to minimized the dependence of both T<sub>*</sub> and log(U) on the metallicity.
 
-## HCm in the optical
+# HCm in the optical
 
-### Running the program
+## Running the program
 
 To run the HCm version 5.21 (analogous for other versions), we must typed in the terminal prompt:
 ```bash
@@ -103,7 +111,7 @@ python HCm_v5.21.py input.txt 100
 ```
 although the number of iterations may not be specied, and the code sets 25 by default.
 
-### The input file
+## The input file
 
 The input file must be an `ascii` file, with as many rows as the number of objects or points for which we want to perform the calculation, plus a mandatory first row indicating the labels of each column. Each introduced column represents the identification for each row and the **reddening corrected relative to Hβ fluxes** with their corresponding errors. Prior to version 5.0, all columns must be introduced, with their corresponding errors in adjacent columns. If information from a column is missing, this column value must be 0. From version 5.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. The labels for the emission line in this version are:
 
@@ -124,7 +132,7 @@ Any comments in the input file must be preceded by `#` and written at the beginn
 
 <sup><a name="myfootnote3">3</a></sup> Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
 
-### Selecting the grid of models
+## Selecting the grid of models
 
 If the input file is correct, the code will ask for the grid of models to perform the calculation. The options are:
 ```
@@ -205,7 +213,7 @@ Libraries generated with the constraint file: template_OH.dat. The following gri
 -------------------------------------------------
 ```
 
-### Results
+## Results
 
 The code will show on the screen the results for the calculations for each one of the rows, showing as well the ratio of completeness of the task:
 ```
@@ -244,11 +252,11 @@ The final six columns of the output file give the results for O/H, N/O and log(U
 
 The results and consistency for the abundances derived from HCm both for star-forming objects and for NLR of AGN are well discussed in their corresponding papers (see more details [here]()). Nevertheless, in Tab. 1 I provide a list of the mean offsets and the standard deviation of the residuals of the resulting O/H, N/O and log(U) as compared with the input values from the models as a function of the used emission lines. These values illustrate how the code can recover the abundances from the values using only the emission lines as input, but cannot taken as true uncertainties.
 
-## HII-CHI-Mistry ultraviolet
+# HII-CHI-Mistry ultraviolet
 
 The HII-CHI-Mistry-UV code (hereafter HCm-UV) is similar to the version in the optical but using a different set of emission lines in the ultraviolet regime and estimating in a first iteration C/O instead of N/O. It also admits two emission lines in the optical in order to provide an estimate of the abundance based on an emission-line ratio sensitive to the electron temperature (e.g. [OIII] λ5007AA/OIII] λ1665AA), although this can imply a larger inaccuracy due to reddening uncertainties. The code is described in [Pérez-Montero & Amorín (2017)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero--amor%C3%ADn-2017).
 
-### Running the program
+## Running the program
 
 Similar to the version in the optical, it can be executed from the terminal prompt with python and allows either just calling the script:
 ```bash
@@ -276,7 +284,7 @@ Or by premising the name of the input file and the number of iterations for the 
 Python HCm-UV_v4.21 input.txt 100
 ```
 
-### The input file
+## The input file
 
 The input file is an `ascii` file whose first row must be the labels of the used columns, including:
 
@@ -289,13 +297,13 @@ The input file is an `ascii` file whose first row must be the labels of the used
 - *Hb_4861* and *eHb_4861*: Emission line Hβ λ4861AA and its error.
 - *OIII_5007* and *eOIII_5007*: Emission line ratio [OIII] λ5007AA/Hβ and its error.
 
-All emission lines can be introduced in arbritary units, but must be the same for all of them. They must also be **reddening corrected**. Prior to version 4.0, all columns must be introduced, with their corresponding errors in adjacent columns. If information from a column is missing, this column value must be 0. From version 4.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. Any comments in the input file must be preceded by `#` and written at the beginning of the file.
+All emission lines can be introduced in arbitrary units, but must be the same for all of them. They must also be **reddening corrected**. Prior to version 4.0, all columns must be introduced, with their corresponding errors in adjacent columns. If information from a column is missing, this column value must be 0. From version 4.0, the first row of labels is mandatory, but the order is not essential and not all the columns need to be introduced. The columns assigned to the errors are neither mandatory. Any comments in the input file must be preceded by `#` and written at the beginning of the file.
 
 <sup><a name="myfootnote4">4</a></sup> This includes all lines of the OIII] multiplet between 1660AA and 1666AA.
 
 <sup><a name="myfootnote5">5</a></sup> This includes all lines of the CIII] multiplet.
 
-### Selecting the grid of models
+## Selecting the grid of models
 
 If the input file is correct, the code will ask for the grids of models to perform the calculation. The options are:
 ```
@@ -357,7 +365,7 @@ Libraries generated with the constraint file: template_OH.dat. The following gri
 
 <sup><a name="myfootnote6">6</a></sup> Models for AGN will be included and described in forthcoming papers.
 
-### Results
+## Results
 
 The code will show on the prompt terminal the results for the calculations for each one of the rows in the input file, as well as the ratio of completeness:
 ```
@@ -393,9 +401,201 @@ The six final columns give the results for O/H, C/O and log(U) with their corres
 
 In Tab. 2 I list the mean offsets and the standard deviation of the residuals when we use as input for the code the same predictions from the models of the grid, as a function of the different combination of emission lines that lead to a solution.
 
-## HCm in the infrared
+# HCm in the infrared
 
-# Aloha
+The program HII-CHI-Mistry-IR (hereafter HCm-IR) calculates O/H, N/O and log(U) from a set of observed emission-lines in the mid infrared. First versions of the code are described in [Fernández-Ontiveros et al. 2021), and the latest version 3.0, where AGN models are incorporated, is discussed in Pérez-Díaz et al. (Submitted).
+
+## Running the program
+
+Similarly to other versions, the code can be executed in an iterative process from a terminal prompt using python:
+```bash
+python HCm-IR_v3.0.py
+```
+```
+-------------------------------------------------
+This is HII-CHI-mistry IR v. 3.0
+ See Fernandez-Ontiveros et al. (2021) and Perez-Diaz et al. (2022) for details
+ Insert the name of your input text file with all or some of the following columns:
+
+HI 4.05m
+HI 7.46m
+[SIV] 10.5m
+HI 12.4m
+[NeII] 12.8m
+[NeV] 14.3m
+[NeIII] 15.5m
+[SIII] 18.7m
+[NeV] 24.2m
+[OIV] 25.9m
+[SIII] 33.7m
+[OIII] 52m
+[NIII] 57m
+[OIII] 88m
+[NII] 122m
+[NII] 205m
+
+with their corresponding labels and errors in adjacent columns
+-------------------------------------------------
+
+Insert input file name:
+```
+or by indicating in the same sentence the input file and the number of iterations:
+```bash
+python HCm-IR_v3.0.py input.txt 25
+```
+
+## The input file
+
+The input file is an ascii file whose first row must be the labels of the used columns, including:
+
+- *ID*: To identify each row with a name.<sup>[1](#myfootnote1)</sup>
+- *HI_4m* and *eHI_4m*: Emission line Paα λ4.07μm and its error.
+- *HI_7m* and *eHI_7m*: Emission line Brα λ7.46μm and its error.
+- *SIV_10m* and *eSIV_10m*: Emission line [SIV] λ10.5μm and its error.
+- *HI_12m* and *eHI_12m*: Emission line Huα λ12.46μm and its error.
+- *NeII_12m* and *eNeII_12n*: Emission line [NeII] λ12.8μm and its error.
+- *NeV_14m* and *eNeV_14m*: Emission line [NeV] λ14.9μm and its error.
+- *NeIII_15m* and *eNeIII_15m*: Emission line [NeIII] λ15.5μm and its error.
+- *SIII_18m* and *eSIII_18m*: Emission line [SIII] λ18.8μm and its error.
+- *NeV_24m* and *eNeV_24m*: Emission line [NeV] λ24.3μm and its error.
+- *OIV_26m* and *eOIV_26m*: Emission line [OIV] λ25.9μm and its error.
+- *SIII_33m* and *eSIII_33m*: Emission line [SIII] λ33.7μm and its error.<sup>[7](#myfootnote7)</sup>
+- *OIII_52m* and *eOIII_52m*: Emission line [OIII] λ52μm and its error.
+- *NII_57m* and *eNIII_57m*: Emission line [NII] λ57μm and its error.
+- *OIII_88m* and *eOIII_88m*: Emission line [OIII] λ88μm and its error.<sup>[8](#myfootnote8)</sup>
+- *NII_122m* and *eNII_122m*: Emission line [NII] λ122μm and its error.<sup>[9](#myfootnote9)</sup>
+- *NII_205m* and *eNII_205m*: Emission line [NII] λ205μm and its error.<sup>[9](#myfootnote9)</sup>
+
+All emission lines can be introduced in arbitrary units as long as they are the same for all input lines. Emission-line fluxes do not need necessarily to be reddening corrected. The order is not essential and not all the columns need to be introduced. Any comments in the input file must be preceded by `#` and written at the beginning of the file.
+
+<sup><a name="myfootnote7">7</a></sup> When models for AGN are considered, this emission line will only be used if the other [SIII] λ18.8μm emission line is missing.
+
+<sup><a name="myfootnote8">8</a></sup> When models for AGN are considered, this emission line will only be used if the other [OIII] λ52μm emission line is missing.
+
+<sup><a name="myfootnote9">9</a></sup> These two [NII] emission lines are only considered For SFG models due to its critical density.
+
+## Selecting the grid of models
+
+Once the code has checked the correct format of the input file, the code will ask for the grid of models to perform the calculation:
+```
+-------------------------------------------------
+Default SEDs
+------------
+(1) POPSTAR with Chabrier IMF, age = 1 Myr
+(2) BPASS v.2.1 a_IMF = 1.35, Mup = 300, age = 1Myr
+(3) AGN, double component,  a(UV) = -1.0
+
+Other SED
+---------
+(4) Different library
+-------------------------------------------------
+Choose SED of the models:
+```
+
+Options (1)-(3) load default libraries downloaded with the code. These libraries are the same ones as those employed by the optical version (see that section for more details on these libraries). Option (4), available from version 2.2, allows the user to load her/his personal grid of models. The library must be stored in an `ascii` file located in the folder "Libraries_ir". The code will automatically check the format of the loaded library and warn the user about missing columns with necessary information. Until version 3.0, the grid of models introduced by the user must be sorted in O/H, N/O and U to perform interpolation. **IMPORTANT**: DO not delete default libraries since they are used to check format of any extra grid added to the folder.
+
+As for the optical and ultraviolet version, interpolation is also available for HCm-IR, increasing the resolution of the default grids by a factor 10:
+```
+Choose models [0] No interpolated [1] Interpolated:
+```
+
+Finally, the program will ask for the constraint laws that will be used to limit the grids. This is necessary when a limited set of emission lines and the models need to make assumptions. The options are:
+```
+Select a file with the constraints to be used to limit the grid of models when the measurement of a quantity is impossible without any relation.
 
 
- 
+-------------------------------------------------
+Default constraints
+-------------------
+(1) Constraints for Star-Forming Galaxies
+(2) Constraints for Extreme Emission Line Galaxies
+(3) Constraints for AGNs (no restriction in the ionization parameter)
+(4) Constraints for high ionization AGNs (log(U) > -2.5)
+(5) Constraints for low ionization AGNs (log(U) < -2.5)
+
+Other constraints
+-----------------
+(6) Different constraint file
+-------------------------------------------------
+Choose constraint for the grids:
+```
+which are the same options as those offered for the optical version. After this process, the code will summarise the models used with their constraints:
+```
+-------------------------------------------------
+Summary of the models
+---------------------
+Libraries generated with the constraint file: template_OH.dat. The following grids are going to be used:
+- Full library (Grid#1): C17_POPSTAR_1myr.dat
+       Total number of models: 4301
+- Library constrained by 12+log(O/H) - log(U) relation (Grid#2): C17_POPSTAR_1myr_OH_U_constrained.dat
+       Total number of models: 1208
+- Library constrained by 12+log(O/H) - log(U) - log(N/O) relation (Grid#3): C17_POPSTAR_1myr_OH_U_NO_constrained.dat
+       Total number of models: 289
+-------------------------------------------------
+```
+
+## Results
+
+The code will show on the screen the results for the calculations for each rows towards the ratio of completeness of the task:
+```
+Calculating...
+
+
+----------------------------------------------------------------
+(%)   ID    Grid  12+log(O/H)  log(N/O)    log(U)
+----------------------------------------------------------------
+16.7 % 1 2  7.78 0.28  -0.51 0.24  -2.43 0.15
+33.3 % 2 2  8.04 0.37  -1.36 0.15  -2.68 0.2
+50.0 % 3 2  7.93 0.13  -1.67 0.06  -2.56 0.11
+66.7 % 4 2  8.12 0.35  -1.31 0.05  -2.71 0.23
+83.3 % 5 2  8.22 0.07  -0.6 0.37  -2.61 0.07
+100.0 % 6 2  8.25 0.09  -0.74 0.41  -2.66 0.08
+```
+
+At the end, it will create another `ascii` file with all results named in the same way as the input file with the extension "_hcm-ir-output.dat". The first columns lists the identification for each column. Then, all columns introduced as inputs are also displayed. After these columns, another column will indicate an index as a reference to the grid employed:
+
+- An index 1 indicates that the whole grid of models has been used. As no auroral lines are available in this spectral range, this is not used in any case.
+- An index 2 corresponds to the grid constrained following an empirical relation between O/H and log(U) (e.g. relation shown in Fig. 1).
+- An index 3 corresponds to a grid of models constrained by a relation between O/H and N/O, due to the lack of previous estimations of N/O.
+
+**Tab. 3.** Mean offsets and standard deviation of the residuals of the resulting properties derived by HCm-IR when the model from `POPSTAR` is used as input as a function of the used emission-line ratios.
+| Used lines | Grid | ∆<sub>O/H</sub> | σ<sub>O/H</sub> | ∆<sub>C/O</sub> | σ<sub>C/O</sub> | ∆<sub>U</sub> | σ<sub>U</sub> |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| All lines | 2 | +0.04 | 0.09 | -0.00 | 0.01 | +0.02 | 0.07 |
+| [NeII], [NeIII], [SIII], [SIV], [OIII], [NIII], [NII] | 2 | +0.03 | 0.13 | +0.00 | 0.01 | +0.02 | 0.07 |
+| [OIII], [NIII], [NII] | 2 | -0.01 | 0.18 | +0.00 | 0.01 | +0.02 | 0.15 |
+| HI, [SIII], [SIV], [NeII], [NeIII] | 3 | +0.04 | 0.04 |  |  | -0.01 | 0.01 |
+| [SIII], [SIV], [NeII], [NeIII] | 3 | +0.04 | 0.04 |  | | +0.00 | 0.01 |
+| [SIII], [SIV] | 3 | +0.02 | 0.02 |  | | +0.00 | 0.01 |
+| [NeII], [NeIII] | 3 | +0.03 | 0.09 |  | | +0.00 | 0.06 |
+| [NII], [NIII] | 3 | +0.00 | 0.11 |  | | +0.00 | 0.06 |
+
+# HCm for the calculation of the equivalent effective temperature
+
+HII-CHI-Mistry-Teff (hereafter HCm-Teff) is different to the previously described versions of HCm, as its aim is not the derivation of chemical abundances, but the calculation of the equivalent effective temperature of the ionizing source or the fraction of escaping photons. This code makes use of the so-called softness parameter ([Vílchez & Pagel 1998](), [Pérez-Montero & Vílchez 2009]()) and it is well described in [Pérez-Montero et al. (2019b)]() and [Pérez-Montero et al. (2020)]().
+
+## Running the program
+
+The options to run the program are similar to those offered for other versions. The first option is through a complete iterative process:
+```bash
+python HCm-Teff_v5.1.py
+```
+```
+---------------------------------------------------------------------
+This is HII-CHI-mistry-Teff v. 5.1
+ See Perez-Montero et al (2019) for details
+ Insert the name of your input text file with all or some of the following columns:
+12+log(O/H)
+[OII] 3727
+[OIII] 5007
+[SII] 6725
+[SIII] 9069
+HeI 4471
+HeI 5876
+HeII 4686
+
+with their corresponding labels and errors in adjacent columns
+---------------------------------------------------------------------
+
+Insert input file name:
+```
