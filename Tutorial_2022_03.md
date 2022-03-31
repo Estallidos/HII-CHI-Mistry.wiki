@@ -1,4 +1,4 @@
-Author: Enrique Pérez-Montero (Instituto de Astrofísica de Andalucía - CSIC. Apdo. 3004, 15080, granada, Spain)
+Authors: Enrique Pérez-Montero, Borja Pérez-Díaz (Instituto de Astrofísica de Andalucía - CSIC. Apdo. 3004, 15080, granada, Spain)
 
 PDF: [[download|Tutorial/tutorial_202203.pdf]]
 
@@ -14,7 +14,7 @@ HCm for the calculation of chemical abundances presents three main advantages in
 2. HCm provides consistent solutions independently of the set of input emission lines and their errors. This is especially useful when we want to compare results for different sets of objects observed with different spectral ranges or redshifts.
 3. As HCm provides independent solutions for N/O (in the optical and infrared) and C/O (in the ultraviolet), it allows the used from N or C emission lines for the derivation of O/H and N/O or C/O.
 
-In this tutorial I explain the features of the different versions of the code and its instructions of use, along with its limitations and future expected improvements. There are four versions of HCm depending on the spectral range or its use for the determination of chemical abundances or the calculation of the hardening of the ionizing source. These are:
+In this tutorial we explain the features of the different versions of the code and its instructions of use, along with its limitations and future expected improvements. There are four versions of HCm depending on the spectral range or its use for the determination of chemical abundances or the calculation of the hardening of the ionizing source. These are:
 
 - *HII-CHI-Mistry* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-opt)): The original HCm package described in [Pérez-Montero (2014)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-2014) fir the analysis of gaseous nebulae ionized by massive young star clusters and in [Pérez-Montero et al. (2019a)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2019a) for Narrow Line Regions (NLR) ionized by Active Galactic Nuclei (AGN), used to derive the total oxygen abundance (12+log(O/H), hereafter O/H), the nitrogen-to-oxygen abundance ratio (log(N/O), hereafter N/O) and the ionization parameter (log(U)), using optical emission lines from [OII] λ3727AA up to [SII] λλ6717+6731AA.
 
@@ -230,7 +230,7 @@ At the end, it will create another `ascii` file with all results named in the sa
 
 The next column is an index that indicates if the whole grid of models has been used or, in contrast, a constrained grid has been used instead. This depends mainly in each row on the introduced emission lines, as a limited observational set implies additional assumptions to calculate ionic abundances but, as described above, these constraints can be chosen as a function of the models or instead the user can use his/her own.
 
-- An index 1 indicates that the whole grid of models has been used. This is done when a estimation of the electron temperature, similarly as in the direct method (see for instance [Pérez-Montero 2017]()), can be made because both auroral and nebular [OIII] emission lines are present. IF [OIII] λ4363AA is not given, what is a common situation in faint or metal-rich nebulae ([Pérez-Montero & Díaz 2005]()), additional assumptions should be made.
+- An index 1 indicates that the whole grid of models has been used. This is done when a estimation of the electron temperature, similarly as in the direct method (see for instance [Pérez-Montero 2017]()), can be made because both auroral and nebular [OIII] emission lines are present. If [OIII] λ4363AA is not given, what is a common situation in faint or metal-rich nebulae ([Pérez-Montero & Díaz 2005]()), additional assumptions should be made.
 - An index 2 represents the case when electron temperature cannot be estimated and the code assumes an empirical law between O/H and log(U) (see Fig. 1). This relation assumes that metal-poor objects present in average higher excitation and, on the contrary, metal-rich objects have lower excitation. This is the same assumption assumption behind the use of many high- to low-excitation emission-line flux ratios (e.g. O3O2, O3N2) to derive chemical abundances.
 - An index 3 denotes the use of a constrained grid assuming an empirical relation between O/h and N/O as shown in Fig. 1. This is necessary in the case that N/O cannot be calculated independently in a first iteration using emission-line ratios such as N2O2 or N2S2. This assumption is behind all strong-line calibrators based on [NII] and implies a constant N/O value for low metallicities  due to a mostly primary production of N, and an increasing N/O with O/H when a certain production of secondary N is assumed. This assumption can lead to non-negligible deviations from the real O/H if N/O does not lie in the expected regime, as discussed in [Pérez-Montero & Contain (2009)]().
 
@@ -250,9 +250,9 @@ The final six columns of the output file give the results for O/H, N/O and log(U
 | [OII], [OIII]<sub>n</sub> | 3 | +0.00 | 0.01 |  |  | +0.00 | 0.02 |
 | [OII], [NeIII] | 3 | -0.01 | 0.02 |  |  | -0.01 | 0.03 |
 
-The results and consistency for the abundances derived from HCm both for star-forming objects and for NLR of AGN are well discussed in their corresponding papers (see more details [here]()). Nevertheless, in Tab. 1 I provide a list of the mean offsets and the standard deviation of the residuals of the resulting O/H, N/O and log(U) as compared with the input values from the models as a function of the used emission lines. These values illustrate how the code can recover the abundances from the values using only the emission lines as input, but cannot taken as true uncertainties.
+The results and consistency for the abundances derived from HCm both for star-forming objects and for NLR of AGN are well discussed in their corresponding papers (see more details [here]()). Nevertheless, in Tab. 1 we provide a list of the mean offsets and the standard deviation of the residuals of the resulting O/H, N/O and log(U) as compared with the input values from the models as a function of the used emission lines. These values illustrate how the code can recover the abundances from the values using only the emission lines as input, but cannot taken as true uncertainties.
 
-# HII-CHI-Mistry ultraviolet
+# HCm in the ultraviolet
 
 The HII-CHI-Mistry-UV code (hereafter HCm-UV) is similar to the version in the optical but using a different set of emission lines in the ultraviolet regime and estimating in a first iteration C/O instead of N/O. It also admits two emission lines in the optical in order to provide an estimate of the abundance based on an emission-line ratio sensitive to the electron temperature (e.g. [OIII] λ5007AA/OIII] λ1665AA), although this can imply a larger inaccuracy due to reddening uncertainties. The code is described in [Pérez-Montero & Amorín (2017)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero--amor%C3%ADn-2017).
 
@@ -399,7 +399,7 @@ The six final columns give the results for O/H, C/O and log(U) with their corres
 | Lyα, CIV], HeII, CIII] | 3 | +0.00 | 0.02 |  |  | +0.00 | 0.01 |
 | CIV], HeII, CIII] | 3 | -0.01 | 0.03 |  | | +0.00 | 0.02 |
 
-In Tab. 2 I list the mean offsets and the standard deviation of the residuals when we use as input for the code the same predictions from the models of the grid, as a function of the different combination of emission lines that lead to a solution.
+In Tab. 2 we list the mean offsets and the standard deviation of the residuals when we use as input for the code the same predictions from the models of the grid, as a function of the different combination of emission lines that lead to a solution.
 
 # HCm in the infrared
 
@@ -446,7 +446,7 @@ python HCm-IR_v3.0.py input.txt 25
 
 ## The input file
 
-The input file is an ascii file whose first row must be the labels of the used columns, including:
+The input file is an `ascii` file whose first row must be the labels of the used columns, including:
 
 - *ID*: To identify each row with a name.<sup>[1](#myfootnote1)</sup>
 - *HI_4m* and *eHI_4m*: Emission line Paα λ4.07μm and its error.
@@ -599,3 +599,116 @@ with their corresponding labels and errors in adjacent columns
 
 Insert input file name:
 ```
+Or by indicating in the same sentence the input file and the number of iterations:
+```bash
+python HCm-Teff_v5.1.py input.txt 72 
+```
+
+## The input file
+
+The input file is an `ascii` file whose first row must be the labels of the used columns, including:
+
+- *ID*: To identify each row with a name.<sup>[1](#myfootnote1)</sup>
+- *12logOH* and *e12logOH*: Oxygen abundance 12+log(O/H) and its error.<sup>[10](#myfootnote10)</sup>
+- *OII_3727* and *eOII_3727*: Emission line [OII] λ3727AA and its error.<sup>[11](#myfootnote11)</sup>
+- *HeI_4471* and *eHeI_4471*: Emission line HeI λ4471AA and its error.
+- *HeII_4686* and *eHeII_4686*: Emission line HeII λ4686AA and its error.
+- *OIII_4959* and *eOIII_4959*: Emission line [OIII] λ4959AA and its error.
+- *OIII_5007* and *eOIII_5007*: Emission line [OIII] λ5007AA and its error.<sup>[12](#myfootnote12)</sup>
+- *HeI_5876* and *eHeI_5876*: Emission line HeI λ5876AA and its error.
+- *SII_6716* and *eSII_6716*: Emission line [SII] λ6716AA and its error.
+- *SII_6731* and *eSII_6731*: Emission line [SII] λ6731AA and its error.<sup>[13](#myfootnote13)</sup>
+- *SIII_9069* and *eSIII_9069*: Emission line [SIII] λ9069AA and its error.
+- *SIII_9532* and *eSIII_9532*: Emission line [SIII] λ9532AA and its error.<sup>[14](#myfootnote14)</sup>
+
+All lines must be introduced in the same units, not necessarily referred to Hβ but they must be reddening corrected. As in other versions, any comments in the input file must placed at the beginning preceded by `#`.
+
+<sup><a name="myfootnote10">10</a></sup> This can be done using HCm in a previous iteration.
+
+<sup><a name="myfootnote11">11</a></sup> As in the case of HCm in the optical, this value corresponds to the addition of the two doublet lines of [OII] if there is good spectral resolution.
+
+<sup><a name="myfootnote12">12</a></sup> As in the case of its optical version, if only one [OIII] strong nebular line is introduced, the code will assume the theoretical ratio between them.
+
+<sup><a name="myfootnote13">13</a></sup> Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
+
+<sup><a name="myfootnote14">14</a></sup> If only one [SIII] nebular line is introduced, the code will assume the theoretical ratio between them.
+
+## Selecting the grid of models
+
+Once the code has checked the correct format of the input file, it will ask fro the grid of models and the type of calculation we want to perform:
+```
+-------------------------------------------------
+Default SEDs
+------------
+(1) Effective temperature, WM-Basic stellar atmospheres (30-60 kK)
+(2) Effective temperature, Black body (30-90 kK)
+(3) Photon escape fraction, BPASS cluster atmospheres, age = 4 Myr, Mup = 300, x = 1.35, w/binaries
+
+-------------------------------------------------
+Choose parameter and models:
+```
+Contrary to the other versions, only default libraries can be used for this code. These default libraries have computed with `CLOUDY v.17` ([Ferland et al. (2017)]()). In addition, different calculations will be performed depending this initial selection:
+
+- (1) This option calculates T<sub>*</sub> and log(U) using `WM_Basic` single star atmospheres from [Pauldrach et al. (2001)]() from 30 to 60 kK.
+- (2) This option extends the range in option (1) up to 90 kK using black-body spectral energy distributions.
+- (3) This option gives an estimation of the absorption factor (f<sub>abs</sub>) that is the ratio of ionizing hydrogen photons that do not escape from the nebula, along with log(U). This is calculated using cluster model atmospheres from `BPASS v.2.1` ([Eldridge et al. 2017]()), assuming an instantaneous burst at 4 Myr, with binaries and an IMF with slope with slope x=-1.35 and an upper mass limit of 300 solar masses.
+
+![**Fig. 2**. Softness diagrams HeII emitters](Tutorial/fig2.png)
+**Fig. 2**. Examples of two softness diagrams for the sample of HeII-emitters in [Pérez-Montero et al. (2020)](). At left [OII]/[OIII] vs HeI/HeII with models at a fixed metallicity and different values for T<sub>*</sub>. At right [SII]/[SIII] vs HeI/HeII using `BPASS` models for different values of f<sub>abs</sub>. In all sequences values in the lower left part correspond to higher values for log(U).
+
+In Fig. 2 it can been two examples of the behaviour of the grids of models in one of the softness diagrams as shown in [Pérez-Montero et al. (2020)]() and how the grids of models cover the space of the emission line ratios.
+
+As the geometry assumed in the models can affect its position on the softness diagrams, the code will also ask for the desired geometry:
+```
+---------------------------------------------------------------------
+(1) Plane-parallel geometry
+(2) Spherical geometry
+---------------------------------------------------------------------
+```
+
+And, finally, the code will provide the possibility of performing an interpolation for the results:
+```
+Choose models [0] No interpolated [1] Interpolated:
+```
+
+## Results
+
+As in other versions, the code will display in the prompt terminal the results and the completeness ratio. Depending on the type of calculations, the code will show:
+```
+---------------------------------------
+(%)   ID.   12+log(O/H)  T_eff(K)    log(U)
+---------------------------------------
+12.5 %  1 6.9 0.0 74000 5100 -1.5 0.0
+25.0 %  2 7.1 0.0 37100 10400 -1.82 0.43
+37.5 %  3 7.4 0.0 69500 1000 -1.99 0.02
+50.0 %  4 7.4 0.0 69900 0 -2.25 0.0
+62.5 %  5 7.9 0.0 40000 0 -1.75 0.0
+75.0 %  6 8.5 0.0 47300 7100 -3.76 0.19
+87.5 %  7 8.7 0.0 89900 0 -2.25 0.0
+100.0 %  8 9.0 0.0 32700 400 -1.68 0.16
+________________________________
+```
+or:
+```
+---------------------------------------
+(%)   ID     12+log(O/H)  f_abs       log(U)
+---------------------------------------
+25.0 %  2 7.1 0.0 0.58 0.33 -3.19 0.07
+50.0 %  4 7.4 0.0 0.2 0.85 -2.74 0.0
+75.0 %  6 8.5 0.0 0.75 0.44 -3.99 0.01
+100.0 %  8 9.0 0.0 0.52 0.28 -3.38 0.01
+________________________________
+```
+
+At the end, it will create another `ascii` file with all the results named in the same way as the input file (removing its extension) and adding "_hcm-teff-output.dat". The first column will show the identification for each row. The following columns contain the emission-line fluxes used as input with their corresponding errors. The next two columns correspond to the assumed O/H and its error (if no value is introduced it will displayed 0 for both). The following columns show either T<sub>*</sub> (options (1) and (2)) or f<sub>abs</sub> (option (3)) and their  corresponding errors as well as log(U) and its error. Again, if no solution is found or the input information is not enough, a value 0 will be displayed.
+
+**Tab. 4.** Mean offsets and standard deviation of the residuals of the resulting properties derived by HCm-Teff when the model from `POPSTAR` is used as input as a function of the used emission-line ratios.
+| Used ratios | Grid | ∆<sub>T<sub>*</sub></sub> | σ<sub>T<sub>*</sub></sub> | ∆<sub>U/sub> | σ<sub>U/sub> | ∆<sub>f<sub>abs</sub></sub> | σ<sub>f<sub>abs</sub></sub> | ∆<sub>U/sub> | σ<sub>U/sub> |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| [OII]/[OIII], [SII]/[SIII], HeI/HeII | +0.8 | 2.1 | +0.01 | 0.10 | +0.11 | 0.34 | -0.10 | 0.53 |
+| [OII]/[OIII], HeI/HeII | +0.8 | 2.1 | +0.01 | 0.10 | -0.12 | 0.27 | +0.14 | 0.47 |
+| [SII]/[SIII], HeI/HeII | +0.6 | 2.0 | +0.03 | 0.13 | -0.19 | 0.35 | +0.10 | 0.62 |
+| [SII]/[OIII], HeI/HeII | -0.3 | 5.1 | +0.04 | 0.51 | -0.07 | 0.27 | -0.10 | 0.59 |
+| HeI/HeII | -0.5 | 6.8 | +0.04 | 0.72 | -0.12 | 0.35 | -0.25 | 0.63 |
+
+In Tab. 4 we list the mean offsets and standard deviation of the residuals for the obtained results as a function of the input emission lines when compared with the input information from the code. The first four columns are obtained using either grid (1) or (2), while the other four columns are obtained for grid (3).

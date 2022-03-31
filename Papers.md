@@ -1,10 +1,10 @@
-## Introduction
+# Introduction
 
 This page contains information and references to all papers published related to HII-CHI-Mistry. When using the code, cite in your papers the original article [Pérez-Montero (2014)](https://ui.adsabs.harvard.edu/abs/2014MNRAS.441.2663P/exportcitation) and other papers related to the version of the code used.
 
-## Main paper 
+# Main paper 
 
-### Pérez-Montero (2014)
+## Pérez-Montero (2014)
 
 Title: Deriving model-based T$_{e}$-consistent chemical abundances in ionized gaseous nebulae
 
@@ -22,9 +22,9 @@ PDF: [[read|Papers/PM14.pdf]]
 
 Associated version: Main [HII-CHI-Mistry](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry)
 
-## Papers related to HCm-OPT
+# Papers related to HCm-OPT
 
-### Pérez-Montero et al. (2019a)
+## Pérez-Montero et al. (2019a)
 
 Title: A bayesian-like approach to derive chemical abundances in type-2 active galactic nuclei based on photoionization models
 
@@ -42,7 +42,7 @@ PDF: [[read|Papers/PM19.pdf]]
 
 Associated version: From [HCm_v4.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/HCm_v4.0) to latest one. Usage of HCm for AGN.
 
-### Pérez-Díaz et al. (2021)
+## Pérez-Díaz et al. (2021)
 
 Title: Chemical abundances in the nuclear region of nearby galaxies from the Palomar Survey
 
@@ -60,9 +60,9 @@ PDF: [[read|Papers/BP21.pdf]]
 
 Associated version: From [HCm_v5.2](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/HCm_v5.2) to latest one. Usage of HCm for Low-Ionization AGN.
 
-## Papers related to HCm-UV
+# Papers related to HCm-UV
 
-### Pérez-Montero & Amorín (2017)
+## Pérez-Montero & Amorín (2017)
 
 Title: Using photo-ionisation models to derive carbon and oxygen gas-phase abundances in the rest UV
 
@@ -80,9 +80,9 @@ PDF: [[read|Papers/PM17.pdf]]
 
 Associated version: From [HCm-UV_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/HCm-UV_v2.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in HII regions.
 
-## Papers related to HCm-IR
+# Papers related to HCm-IR
 
-### Fernández-Ontiveros et al. (2021)
+## Fernández-Ontiveros et al. (2021)
 
 Title: Measuring chemical abundances with infrared nebular lines: HII-CHI-MISTRY-IR
 
@@ -101,9 +101,9 @@ PDF: [[read|Papers/FO21.pdf]]
 Associated version: From [HCm-IR_v1.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.0) to latest one. Usage of HCm-IR for infrared emission lines in HII regions.
 
 
-## Papers related to HCm-Teff
+# Papers related to HCm-Teff
 
-### Pérez-Montero et al. (2019b)
+## Pérez-Montero et al. (2019b)
 
 Title: Revisiting the hardening of the stellar ionizing radiation in galaxy discs
 
@@ -121,7 +121,7 @@ PDF: [[read|Papers/PM19b.pdf]]
 
 Associated version: From [HCm-Teff_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff_v2.0) to latest one. Usage of HCm-Teff for models with plane-parallel or spherical geometry.
 
-### Pérez-Montero et al. (2020)
+## Pérez-Montero et al. (2020)
 
 Title: Photon leaking or very hard ionizing radiation? Unveiling the nature of He II-emitters using the softness diagram
 
@@ -139,5 +139,3 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2020A%26A...643A..80P/exportc
 PDF: [[read|Papers/PM20.pdf]]
 
 Associated version: From [HCm-Teff_v4.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff_v4.0) to latest one. Usage of HCm-Teff with density-bounded models.
-
-
