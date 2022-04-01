@@ -1,12 +1,19 @@
-## Introduction
+# Introduction
 
 Welcome to the HII-CHI-Mistry wiki! This wiki offers access to all tutorials and papers published related to HII-CHI-Mistry.
 
-## Tutorials
+# Tutorials
+
+We list here the tutorials published for the code. We maintain accessibility to all tutorials as all previous versions are available too.
+
+List:
+
+- Tutorial (2022/04/01): [see more](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Tutorial_2022_03).
 
 
-## Papers
+# Papers
 
+We present in [Papers](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers) a complete list of the papers where the different versions of HCm are discussed.
 
 
 
