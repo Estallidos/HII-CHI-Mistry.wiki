@@ -98,6 +98,24 @@ PDF: [[read|Papers/PM17.pdf]]
 
 Associated version: From [HCm-UV_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/HCm-UV_v2.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in HII regions.
 
+## Pérez-Montero et al. (2023)
+
+Title: Assessing model-based carbon and oxygen abundance derivation from ultraviolet emission lines in AGNs 
+
+Authors: E. Pérez-Montero, R. Amorín, B. Pérez-Díaz, J. M. Vílchez, R. García-Benito
+
+Abstract: We present an adapted version of the code HII-CHI-MISTRY-UV to derive chemical abundances from emission lines in the ultraviolet, for use in narrow line regions (NLR) of active galactic nuclei (AGN). We evaluate different ultraviolet emission line ratios and how different assumptions about the models, including the presence of dust grains, the shape of the incident spectral energy distribution, or the thickness of the gas envelope around the central source, may affect the final estimates as a function of the set of emission lines used. We compare our results with other published recipes for deriving abundances using the same emission lines and show that deriving the carbon-to-oxygen abundance ratio using C III] λ 1909 Å and O III] λ 1665 Å emission lines is a robust indicator of the metal content in AGN that is nearly independent of the model assumptions, similar to the case of star-forming regions. Moreover, we show that a prior determination of C/O allows for a much more precise determination of the total oxygen abundance using carbon UV lines, as opposed to assuming an arbitrary relationship between O/H and C/O, which can lead to non-negligible discrepancies.
+
+DOI: [10.1093/mnras/stad621](https://academic.oup.com/mnras/article/521/1/1556/7068104)
+
+ADS link: [source](https://ui.adsabs.harvard.edu/abs/2023MNRAS.521.1556P/abstract)
+
+Citation: [cite](https://ui.adsabs.harvard.edu/abs/2023MNRAS.521.1556P/exportcitation)
+
+PDF: [[read|Papers/PM23.pdf]]
+
+Associated version: From [HCm-UV_v5.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/HCm-UV_v5.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in AGNs.
+
 # Papers related to HCm-IR
 
 ## Fernández-Ontiveros et al. (2021)
@@ -118,6 +136,41 @@ PDF: [[read|Papers/FO21.pdf]]
 
 Associated version: From [HCm-IR_v1.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.0) to latest one. Usage of HCm-IR for infrared emission lines in HII regions.
 
+## Pérez-Díaz et al. (2022)
+
+Title: Measuring chemical abundances in AGN from infrared nebular lines: HII-CHI-MISTRY-IR for AGN 
+
+Authors: B. Pérez-Díaz, E. Pérez-Montero, J. A. Fernández-Ontiveros, J. M. Vílchez
+
+Abstract: Context. Future and ongoing infrared and radio observatories such as JWST, METIS, and ALMA will increase the amount of rest-frame IR spectroscopic data for galaxies by several orders of magnitude. While studies of the chemical composition of the interstellar medium (ISM) based on optical observations have been widely spread over decades for star-forming galaxies (SFGs) and, more recently, for active galactic nuclei (AGN), similar studies need to be performed using IR data. In the case of AGN, this regime can be especially useful given that it is less affected by temperature and dust extinction, traces higher ionic species, and can also provide robust estimations of the chemical abundance ratio N/O. Aims: We present a new tool based on a Bayesian-like methodology (HII-CHI-MISTRY-IR) to estimate chemical abundances from IR emission lines in AGN. We use a sample of 58 AGN with IR spectroscopic data retrieved from the literature, composed by 43 Seyferts, eight ultraluminous infrared galaxies (ULIRGs), four luminous infrared galaxies (LIRGs), and three low-ionization nuclear emission line regions (LINERs), to probe the validity of our method. The estimations of the chemical abundances based on IR lines in our sample are later compared with the corresponding abundances derived from the optical emission lines in the same objects. Methods: HII-CHI-MISTRY-IR takes advantage of photoionization models, characterized by the chemical abundance ratios O/H and N/O, and the ionization parameter U, to compare their predicted emission-line fluxes with a set of observed values. Instead of matching single emission lines, the code uses some specific emission-line ratios that are sensitive to the above free parameters. Results: We report mainly solar and also subsolar abundances for O/H in the nuclear region for our sample of AGN, whereas N/O clusters are around solar values. We find a discrepancy between the chemical abundances derived from IR and optical emission lines, the latter being higher than the former. This discrepancy, also reported by previous studies of the composition of the ISM in AGN from IR observations, is independent of the gas density or the incident radiation field to the gas, and it is likely associated with dust obscuration and/or temperature stratification within the gas nebula.
+
+DOI: [10.1051/0004-6361/202243602](https://www.aanda.org/articles/aa/full_html/2022/10/aa43602-22/aa43602-22.html)
+
+ADS link: [source](https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.115P/abstract)
+
+Citation: [cite](https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.115P/exportcitation)
+
+PDF: [[read|Papers/PD22.pdf]]
+
+Associated version: From [HCm-IR_v2.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.1) to latest one. Usage of HCm-IR for infrared emission lines in AGNs.
+
+## Pérez-Díaz et al. (2024)
+
+Title: Chemical abundances and deviations from the solar S/O ratio in the gas-phase interstellar medium of galaxies based on infrared emission lines
+
+Authors: B. Pérez-Díaz, E. Pérez-Montero, J. A. Fernández-Ontiveros, J. M. Vílchez, A. Hernán-Caballero, R. Amorín
+
+Abstract: Context. The infrared (IR) range is extremely useful in the context of chemical abundance studies of the gas-phase interstellar medium (ISM) due to the large variety of ionic species traced in this regime, the negligible effects from dust attenuation or temperature stratification, and the amount of data that has been and will be released in the coming years. Aims: Taking advantage of available IR emission lines, we analysed the chemical content of the gas-phase ISM in a sample of 131 star-forming galaxies (SFGs) and 73 active galactic nuclei (AGNs). In particular, we derived the chemical content via their total oxygen abundance in combination with nitrogen and sulphur abundances, and with the ionisation parameter. Methods: We used a new version of the code HII-CHI-MISTRY-IR v3.1, which allowed us to estimate log(N/O), 12+log(O/H), log(U) and, for the first time, 12+log(S/H) from IR emission lines, which can be applied to both SFGs and AGNs. We tested whether the estimates from this new version, which only considers sulphur lines for the derivation of sulphur abundances, are compatible with previous studies. Results: While most of the SFGs and AGNs show solar log(N/O) abundances, we find a large spread in the log(S/O) relative abundances. Specifically, we find extremely low log(S/O) values (1/10 solar) in some SFGs and AGNs with solar-like oxygen abundances. This result warns against the use of optical and IR sulphur emission lines to estimate oxygen abundances when no prior estimation of log(S/O) is provided
+
+DOI: [10.1051/0004-6361/202348318](https://www.aanda.org/articles/aa/full_html/2024/05/aa48318-23/aa48318-23.html)
+
+ADS link: [source](https://ui.adsabs.harvard.edu/abs/2024A%26A...685A.168P/abstract)
+
+Citation: [cite](https://ui.adsabs.harvard.edu/abs/2024A%26A...685A.168P/exportcitation)
+
+PDF: [[read|Papers/PD24.pdf]]
+
+Associated version: From [HCm-IR_v2.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.1) to latest one. Usage of HCm-IR for sulfur estimations from infrared emission lines in HII regions and AGNs.
 
 # Papers related to HCm-Teff
 
@@ -157,3 +210,40 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2020A%26A...643A..80P/exportc
 PDF: [[read|Papers/PM20.pdf]]
 
 Associated version: From [HCm-Teff_v4.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff_v4.0) to latest one. Usage of HCm-Teff with density-bounded models.
+
+
+## Pérez-Montero et al. (2023b)
+
+Title: The softness diagram for MaNGA star-forming regions: diffuse ionized gas contamination or local HOLMES predominance?
+
+Authors: E. Pérez-Montero, I. A. Zinchenko, J. M. Vílchez, A. Zurita, E. Florido, B. Pérez-Díaz
+
+Abstract: Aims: We explore the so-called softness diagram - whose main function is to provide the hardness of the ionizing radiation in star-forming regions - in order to check whether hot and old low-mass evolved stars (HOLMES) are significant contributors to the ionization within star-forming regions, as suggested by previous MaNGA data analyses. Methods: We used the code HCM-TEFF to derive both the ionization parameter and the equivalent effective temperature (T*), adopting models of massive stars and planetary nebulae (PNe), and exploring different sets of emission lines in the softness diagram to figure out the main causes of the observed differences in the softness parameter in the MaNGA and CHAOS star-forming region samples. Results: We find that the fraction of regions with a resulting T* > 60 kK, which are supposedly ionised by sources harder than massive stars, is considerably larger in the MaNGA (66%) than in the CHAOS (20%) sample when the [S II] λλ 6716,6731 Å emission lines are used in the softness diagram. However, the respective fractions of regions in this regime for both samples are considerably reduced (20% in MaNGA and 10% in CHAOS) when the [N II] emission line at λ 6584 Å is used instead. This may indicate that diffuse ionised gas (DIG) contamination in the lower resolution MaNGA data is responsible for artificially increasing the measured T* as opposed to there being a predominant role of HOLMES in the H II regions.
+
+DOI: [10.1051/0004-6361/202244591](https://www.aanda.org/articles/aa/full_html/2023/01/aa44591-22/aa44591-22.html)
+
+ADS link: [source](https://ui.adsabs.harvard.edu/abs/2023A%26A...669A..88P/abstract)
+
+Citation: [cite](https://ui.adsabs.harvard.edu/abs/2023A%26A...669A..88P/exportcitation)
+
+PDF: [[read|Papers/PM23b.pdf]]
+
+Associated version: From [HCm-Teff_v5.01](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff_v5.01) to latest one. Usage of HCm-Teff with [NII] emission lines.
+
+## Pérez-Montero et al. (2024)
+
+Title: The softness diagram for MaNGA star-forming regions: diffuse ionized gas contamination or local HOLMES predominance?
+
+Authors: E. Pérez-Montero, J. A. Fernández-Ontiveros, B. Pérez-Díaz, J. M. Vílchez, N. Kumari, R. Amorín
+
+Abstract: Aims: We explored the softness parameter in the infrared, ηIR', whose main purpose is the characterisation of the hardness of the incident ionising radiation in emission-line nebulae. This parameter is obtained from the combination of mid-infrared wavelength range transitions corresponding to consecutive ionisation stages in star-forming regions. Methods: We compiled observational data from a sample of star-forming galaxies (SFGs), including luminous and ultraluminous infrared galaxies (LIRGs and ULIRGs), to study the ηIR' and its equivalent expression in two dimensions, the softness diagram. We compared them with predictions from photoionisation models to determine the shape of the ionising continuum energy distribution in each case. We also used the measured emission-line ratios as input for HCMISTRY-TEFF-IR, a code that performs a Bayesian-like comparison with photoionisation model predictions in order to quantify the equivalent effective temperature (T*) and the ionisation parameter. Results: We found similar average values within the errors of ηIR' in (U)LIRGs (−0.57) in the rest of the SFGs (−0.51), which could be interpreted as indicative of a similar incident radiation field. This result is confirmed from the analysis using HCM-TEFF-IR, which simultaneously points to a slightly lower, although similar within the errors, T* scale for (U)LIRGs, even when a higher dust-to-gas mass ratio is considered in the models for these objects. These derived T* values are compatible with the ionisation from massive stars, without any need of harder ionising sources, both for (U)LIRGs and the rest of the SFGs. However, the derived T* in (U)LIRGs do not show any correlation with metallicity. This could be interpreted as a sign that their similar average T* values are due to the attenuation of the energetic incident flux from massive stars by the heated dust mixed with the gas. This is supported by the known very large amounts of small grains associated with the very high star formation rates measured in galaxies of this type. 
+
+DOI: [10.1051/0004-6361/202348089](https://www.aanda.org/articles/aa/full_html/2024/04/aa48089-23/aa48089-23.html)
+
+ADS link: [source](https://ui.adsabs.harvard.edu/abs/2024A%26A...684A..40P/abstract)
+
+Citation: [cite](https://ui.adsabs.harvard.edu/abs/2024A%26A...684A..40P/exportcitation)
+
+PDF: [[read|Papers/PM24.pdf]]
+
+Associated version: From [HCm-Teff-IR_v2.2](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff-IR_v2.2) to latest one. Usage of HCm-Teff with infrared emission lines.
