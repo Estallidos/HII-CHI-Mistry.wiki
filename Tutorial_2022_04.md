@@ -20,7 +20,7 @@ In this tutorial we explain the features of the different versions of the code a
 
 - *HII-CHI-Mistry-UV* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-uv)): Described in [Pérez-Montero & Amorín (2017)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero--amor%C3%ADn-2017), it calculates O/H, the carbon-to-oxygen abundance ratio (log(C/O), hereafter C/O) and log(U), using ultraviolet emission lines from Lyα λ1216AA up to CIII] λ1909AA.
 
-- *HII-CHI-Mistry-IR* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-ir)): Described in [Fernández-Ontiveros et al. (2021)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#fernández-ontiveros-et-al-2021), it calculates O/H, N/O and log(U), using infrared emission lines from Brα λ4.05μm up to [NII] λ205μm.
+- *HII-CHI-Mistry-IR* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-ir)): Described in [Fernández-Ontiveros et al. (2021)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#fernández-ontiveros-et-al-2021), it calculates O/H, N/O and log(U), using infrared emission lines from Brα λ4.05μm up to [NII] λ205μm. The usage of this code for the IR emission from AGNs is described in [Pérez-Díaz et al. (2022)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-díaz-et-al-2022).
 
 - *HII-CHI-Mistry-Teff* (available [here](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/tree/main/HCm-teff)): It calculates the equivalent effective temperature (T<sub>*</sub>) and log(U) using optical emission lines and O/H, as described in [Pérez-Montero et al. (2019b)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2019b). It can also be used to derive the fraction of escaping photons for objects with HeII λ4686AA as described in [Pérez-Montero et al. (2020)](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/wiki/Papers#pérez-montero-et-al-2020).
 
@@ -50,7 +50,7 @@ svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-uv/HCm
 svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-ir/HCm-IR_v3.01
 ```
 ```bash
-svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-teff/HCm-Teff_v5.2
+svn checkout https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/trunk/HCm-teff/HCm-Teff_v5.3
 ```
 
 ## How does the code work?
@@ -579,7 +579,7 @@ HII-CHI-Mistry-Teff (hereafter HCm-Teff) is different to the previously describe
 
 The options to run the program are similar to those offered for other versions. The first option is through a complete iterative process:
 ```bash
-python HCm-Teff_v5.2.py
+python HCm-Teff_v5.3.py
 ```
 ```
 ---------------------------------------------------------------------
@@ -593,6 +593,7 @@ This is HII-CHI-mistry-Teff v. 5.2
 4740 [ArIV]
 4959,5007 [OIII]
 5876 HeI
+6584 [NII]
 6678 HeI
 6717+31 [SII]
 7135 [ArIII]
@@ -605,7 +606,7 @@ Insert input file name:
 ```
 Or by indicating in the same sentence the input file and the number of iterations:
 ```bash
-python HCm-Teff_v5.2.py input.txt 72 
+python HCm-Teff_v5.3.py input.txt 72 
 ```
 
 ## The input file
@@ -620,12 +621,13 @@ The input file is an `ascii` file whose first row must be the labels of the used
 - *ArIV_4740* and *eArIV_4740*: Emission line [ArIV] λ4740AA and its error.
 - *OIII_4959* and *eOIII_4959*: Emission line [OIII] λ4959AA and its error.
 - *OIII_5007* and *eOIII_5007*: Emission line [OIII] λ5007AA and its error.<sup>[12](#myfootnote12)</sup>
+- 'NII_6584' and 'eNII_6584': Emission line [NII] 6584 and its error.<sup>[13](#myfootnote13)</sup>
 - *HeI_5876* and *eHeI_5876*: Emission line HeI λ5876AA and its error.
 - *SII_6716* and *eSII_6716*: Emission line [SII] λ6716AA and its error.
-- *SII_6731* and *eSII_6731*: Emission line [SII] λ6731AA and its error.<sup>[13](#myfootnote13)</sup>
+- *SII_6731* and *eSII_6731*: Emission line [SII] λ6731AA and its error.<sup>[14](#myfootnote14)</sup>
 - *ArIII_7135* and *eArIII_7135*: Emission line [ArIII] λ7135AA and its error.
 - *SIII_9069* and *eSIII_9069*: Emission line [SIII] λ9069AA and its error.
-- *SIII_9532* and *eSIII_9532*: Emission line [SIII] λ9532AA and its error.<sup>[14](#myfootnote14)</sup>
+- *SIII_9532* and *eSIII_9532*: Emission line [SIII] λ9532AA and its error.<sup>[15](#myfootnote15)</sup>
 
 All lines must be introduced in the same units, not necessarily referred to Hβ but they must be reddening corrected. As in other versions, any comments in the input file must placed at the beginning preceded by `#`.
 
@@ -635,9 +637,11 @@ All lines must be introduced in the same units, not necessarily referred to Hβ 
 
 <sup><a name="myfootnote12">12</a></sup> As in the case of its optical version, if only one [OIII] strong nebular line is introduced, the code will assume the theoretical ratio between them.
 
-<sup><a name="myfootnote13">13</a></sup> Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
+<sup><a name="myfootnote13">13</a></sup> [NII] emission line can replace [SII] emission lines, which are more affected by background diffuse ionized gas.
 
-<sup><a name="myfootnote14">14</a></sup> If only one [SIII] nebular line is introduced, the code will assume the theoretical ratio between them.
+<sup><a name="myfootnote14">14</a></sup> Alternatively it can be given the addition of these two [SII] lines and its propagated error as *SII_6725* and *eSII_6725*.
+
+<sup><a name="myfootnote15">15</a></sup> If only one [SIII] nebular line is introduced, the code will assume the theoretical ratio between them.
 
 ## Selecting the grid of models
 
