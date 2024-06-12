@@ -138,7 +138,6 @@ Associated version: From [HCm-IR_v1.1](https://github.com/Borja-Perez-Diaz/HII-C
 
 ## Pérez-Díaz et al. (2022)
 
-<<<<<<< HEAD
 Title: Measuring chemical abundances in AGN from infrared nebular lines: HII-CHI-MISTRY-IR for AGN 
 
 Authors: B. Pérez-Díaz, E. Pérez-Montero, J. A. Fernández-Ontiveros, J. M. Vílchez
@@ -147,28 +146,12 @@ Abstract: Context. Future and ongoing infrared and radio observatories such as J
 
 DOI: [10.1051/0004-6361/202243602](https://www.aanda.org/articles/aa/full_html/2022/10/aa43602-22/aa43602-22.html)
 
-ADS link: [source](https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.115P/abstract)
-=======
-Title: Measuring chemical abundances with infrared nebular lines: HII-CHI-MISTRY-IR
-
-Authors: B. Pérez-Díaz, E. Pérez-Montero, J. A. Fernández-Ontiveros, J. M. Vílchez
-
-Abstract:  Context. Future and ongoing infrared and radio observatories such as JWST, METIS, and ALMA will increase the amount of rest-frame IR spectroscopic data for galaxies by several orders of magnitude. While studies of the chemical composition of the interstellar medium (ISM) based on optical observations have been widely spread over decades for star-forming galaxies (SFGs) and, more recently, for active galactic nuclei (AGN), similar studies need to be performed using IR data. In the case of AGN, this regime can be especially useful given that it is less affected by temperature and dust extinction, traces higher ionic species, and can also provide robust estimations of the chemical abundance ratio N/O.
-Aims: We present a new tool based on a Bayesian-like methodology (HII-CHI-MISTRY-IR) to estimate chemical abundances from IR emission lines in AGN. We use a sample of 58 AGN with IR spectroscopic data retrieved from the literature, composed by 43 Seyferts, eight ultraluminous infrared galaxies (ULIRGs), four luminous infrared galaxies (LIRGs), and three low-ionization nuclear emission line regions (LINERs), to probe the validity of our method. The estimations of the chemical abundances based on IR lines in our sample are later compared with the corresponding abundances derived from the optical emission lines in the same objects.
-Methods: HII-CHI-MISTRY-IR takes advantage of photoionization models, characterized by the chemical abundance ratios O/H and N/O, and the ionization parameter U, to compare their predicted emission-line fluxes with a set of observed values. Instead of matching single emission lines, the code uses some specific emission-line ratios that are sensitive to the above free parameters.
-Results: We report mainly solar and also subsolar abundances for O/H in the nuclear region for our sample of AGN, whereas N/O clusters are around solar values. We find a discrepancy between the chemical abundances derived from IR and optical emission lines, the latter being higher than the former. This discrepancy, also reported by previous studies of the composition of the ISM in AGN from IR observations, is independent of the gas density or the incident radiation field to the gas, and it is likely associated with dust obscuration and/or temperature stratification within the gas nebula.
-Full Tables A.1-A.4 are only available at the CDS via anonymous ftp to cdsarc.u-strasbg.fr (ftp://130.79.128.5) or via [http://cdsarc.u-strasbg.fr/viz-bin/cat/J/A+A/666/A115](http://cdsarc.u-strasbg.fr/viz-bin/cat/J/A+A/666/A115)
-
-DOI: [10.1051/0004-6361/202243602](https://www.aanda.org/articles/aa/full_html/2022/10/aa43602-22/aa43602-22.html)
-
 ADS link:[source](https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.115P/abstract)
->>>>>>> refs/remotes/origin/master
 
 Citation: [cite](https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.115P/exportcitation)
 
 PDF: [[read|Papers/PD22.pdf]]
 
-<<<<<<< HEAD
 Associated version: From [HCm-IR_v2.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.1) to latest one. Usage of HCm-IR for infrared emission lines in AGNs.
 
 ## Pérez-Díaz et al. (2024)
@@ -187,10 +170,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2024A%26A...685A.168P/exportc
 
 PDF: [[read|Papers/PD24.pdf]]
 
-Associated version: From [HCm-IR_v2.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.1) to latest one. Usage of HCm-IR for sulfur estimations from infrared emission lines in HII regions and AGNs.
-=======
 Associated version: From [HCm-IR_v3.01](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v3.01) to latest one. Usage of HCm-IR for infrared emission lines from both SFGs and AGNs.
->>>>>>> refs/remotes/origin/master
 
 # Papers related to HCm-Teff
 
