@@ -40,7 +40,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2019MNRAS.489.2652P/exportcit
 
 PDF: [[read|Papers/PM19.pdf]]
 
-Associated version: From [HCm_v4.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/HCm_v4.0) to latest one. Usage of HCm for AGN.
+Associated version: From [HCm_v4.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/Older_versions_opt/HCm_v4.0) to latest one. Usage of HCm for AGN.
 
 ## Pérez-Montero et al. (2021)
 
@@ -58,7 +58,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2021MNRAS.504.1237P/exportcit
 
 PDF: [[read|Papers/PM21.pdf]]
 
-Associated version: From [HCm_v5.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/HCm_v5.1) to latest one. Usage of HCm for EELG.
+Associated version: From [HCm_v5.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/Olver_versions_opt/HCm_v5.1) to latest one. Usage of HCm for EELG.
 
 ## Pérez-Díaz et al. (2021)
 
@@ -76,7 +76,25 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2021MNRAS.505.4289P/exportcit
 
 PDF: [[read|Papers/PD21.pdf]]
 
-Associated version: From [HCm_v5.2](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/HCm_v5.2) to latest one. Usage of HCm for Low-Ionization AGN.
+Associated version: From [HCm_v5.2](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/Older_versions_opt/HCm_v5.2) to latest one. Usage of HCm for Low-Ionization AGN.
+
+## Pérez-Díaz et al. (2025)
+
+Title: Chemical enrichment in LINERs from MaNGA: I. Tracing the nuclear abundances of oxygen and nitrogen in LINERs with varied ionizing sources
+
+Authors: B. Pérez-Díaz, E. Pérez-Montero, I. A. Zinchenko, J. M. Vílchz
+
+Abstract: Context. The chemical enrichment in low-ionization nuclear emission-line regions (LINERs) is still an issue with spatial resolution spectroscopic data because we lack studies and because the nature of their ionizing source is uncertain, although they are the most abundant type of active galaxies in the nearby Universe. Aims. Considering different scenarios for the ionizing source (hot old stellar populations, active galactic nuclei, or inefficient accretion disks), we analyze the implications of these assumptions to constrain the chemical content of the gas-phase interstellar medium. Methods. We used a sample of 105 galaxies from the survey called Mapping Nearby Galaxies at Apache Point Observatory (MaNGA), whose nuclear central spaxels show LINER-like emission. For each scenario we considered, we built a grid of photoionization models (4928 models for each considered ionizing source) that were later used in the open-source code HII-CHI-MISTRY. This allowed us to estimate chemical abundance ratios such as 12+log(O/H) or log(N/O) and to constrain the ionization parameters that characterize the ionized interstellar medium in these galaxies. Results. The oxygen abundances in the nuclear region of LINER-like galaxies are spread over a wide range 8.08 < 12+log(O/H) < 8.89, with a median solar value (in agreement with previous studies) when models for active galactic nuclei are considered. Nevertheless, the nitrogen-to-oxygen ratio we derived is much less affected by the assumptions on the ionizing source and indicates suprasolar values (log(N/O) = ‑0.69). By comparing the different scenarios, we show that if hot old stellar populations caused the ionization of the interstellar medium, a complex picture (e.g., outflows and/or inflows that scale with the galaxy chemical abundance) would be needed to explain the chemical enrichment history, whereas the assumption of active galactic nucleus activity is compatible with the standard scenario that is found in most galaxies. 
+
+DOI: [10.1051/0004-6361/202452862](https://www.aanda.org/articles/aa/full_html/2025/02/aa52862-24/aa52862-24.html)
+
+ADS link: [source](https://ui.adsabs.harvard.edu/abs/2025A%26A...694A..18P/abstract)
+
+Citation: [cite](https://ui.adsabs.harvard.edu/abs/2025A%26A...694A..18P/exportcitation)
+
+PDF: [[read|Papers/PD25.pdf]]
+
+Associated version: From [HCm_v5.5](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-opt/HCm_v5.5) to latest one. New grids of phototionization models accounting for different ionizing sources.
 
 # Papers related to HCm-UV
 
@@ -96,7 +114,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2017MNRAS.467.1287P/exportcit
 
 PDF: [[read|Papers/PM17.pdf]]
 
-Associated version: From [HCm-UV_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/HCm-UV_v2.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in HII regions.
+Associated version: From [HCm-UV_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/Older_versions_uv/HCm-UV_v2.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in HII regions.
 
 ## Pérez-Montero et al. (2023)
 
@@ -114,7 +132,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2023MNRAS.521.1556P/exportcit
 
 PDF: [[read|Papers/PM23.pdf]]
 
-Associated version: From [HCm-UV_v5.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/HCm-UV_v5.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in AGNs.
+Associated version: From [HCm-UV_v5.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-uv/Older_versions_uv/HCm-UV_v5.0) to latest one. Usage of HCm-UV for ultraviolet emission lines in AGNs.
 
 # Papers related to HCm-IR
 
@@ -134,7 +152,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2021A%26A...652A..23F/exportc
 
 PDF: [[read|Papers/FO21.pdf]]
 
-Associated version: From [HCm-IR_v1.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.0) to latest one. Usage of HCm-IR for infrared emission lines in HII regions.
+Associated version: From [HCm-IR_v1.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/Older_versions_ir/HCm-IR_v2.0) to latest one. Usage of HCm-IR for infrared emission lines in HII regions.
 
 ## Pérez-Díaz et al. (2022)
 
@@ -152,7 +170,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2022A%26A...666A.115P/exportc
 
 PDF: [[read|Papers/PD22.pdf]]
 
-Associated version: From [HCm-IR_v2.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v2.1) to latest one. Usage of HCm-IR for infrared emission lines in AGNs.
+Associated version: From [HCm-IR_v2.1](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/Older_versions_ir/HCm-IR_v2.1) to latest one. Usage of HCm-IR for infrared emission lines in AGNs.
 
 ## Pérez-Díaz et al. (2024)
 
@@ -170,7 +188,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2024A%26A...685A.168P/exportc
 
 PDF: [[read|Papers/PD24.pdf]]
 
-Associated version: From [HCm-IR_v3.01](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/HCm-IR_v3.01) to latest one. Usage of HCm-IR for infrared emission lines from both SFGs and AGNs.
+Associated version: From [HCm-IR_v3.01](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-ir/Older_versions_ir/HCm-IR_v3.01) to latest one. Usage of HCm-IR for infrared emission lines from both SFGs and AGNs.
 
 # Papers related to HCm-Teff
 
@@ -190,7 +208,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2019MNRAS.483.3322P/exportcit
 
 PDF: [[read|Papers/PM19b.pdf]]
 
-Associated version: From [HCm-Teff_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff_v2.0) to latest one. Usage of HCm-Teff for models with plane-parallel or spherical geometry.
+Associated version: From [HCm-Teff_v2.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/Older_versions_teff/HCm-Teff_v2.0) to latest one. Usage of HCm-Teff for models with plane-parallel or spherical geometry.
 
 ## Pérez-Montero et al. (2020)
 
@@ -209,7 +227,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2020A%26A...643A..80P/exportc
 
 PDF: [[read|Papers/PM20.pdf]]
 
-Associated version: From [HCm-Teff_v4.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff_v4.0) to latest one. Usage of HCm-Teff with density-bounded models.
+Associated version: From [HCm-Teff_v4.0](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/Older_versions_teff/HCm-Teff_v4.0) to latest one. Usage of HCm-Teff with density-bounded models.
 
 
 ## Pérez-Montero et al. (2023b)
@@ -228,7 +246,7 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2023A%26A...669A..88P/exportc
 
 PDF: [[read|Papers/PM23b.pdf]]
 
-Associated version: From [HCm-Teff_v5.01](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff_v5.01) to latest one. Usage of HCm-Teff with [NII] emission lines.
+Associated version: From [HCm-Teff_v5.01](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/Older_versions_teff/HCm-Teff_v5.01) to latest one. Usage of HCm-Teff with [NII] emission lines.
 
 ## Pérez-Montero et al. (2024)
 
@@ -246,4 +264,4 @@ Citation: [cite](https://ui.adsabs.harvard.edu/abs/2024A%26A...684A..40P/exportc
 
 PDF: [[read|Papers/PM24.pdf]]
 
-Associated version: From [HCm-Teff-IR_v2.2](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/HCm-Teff-IR_v2.2) to latest one. Usage of HCm-Teff with infrared emission lines.
+Associated version: From [HCm-Teff-IR_v2.2](https://github.com/Borja-Perez-Diaz/HII-CHI-Mistry/blob/main/HCm-teff/Older_versions_teff_ir/HCm-Teff-IR_v2.2) to latest one. Usage of HCm-Teff with infrared emission lines.
